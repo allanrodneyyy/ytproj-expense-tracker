@@ -6,7 +6,7 @@ import { SlWallet } from "react-icons/sl";
 import { TbCategory } from "react-icons/tb";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { RecentTransactions } from "./Dashboard/RecentTransactions";
-import { FilterSelection } from "./Dashboard/FilterSelection";
+import { FilterMenu } from "./Dashboard/FilterMenu";
 
 
 export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transactions }) {
@@ -26,7 +26,7 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
               <p className="text-gray-500">Welcome back! Here's your final overview.</p>
             </div>
 
-            <FilterSelection />
+            <FilterMenu />
 
           </div>
 

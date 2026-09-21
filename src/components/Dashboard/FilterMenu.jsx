@@ -4,8 +4,7 @@ import { CategorySelection } from "./CategorySelection"
 import { TransactionType } from "./TransactionType"
 import { useState } from "react"
 
-export function FilterSelection() {
-
+export function FilterMenu() {
 
   const [selectedCategory, setSelectedCategory] = useState('All categories');
   const [selectedTimePeriod, setSelectedTimePeriod] = useState('All Time');
@@ -13,7 +12,6 @@ export function FilterSelection() {
   const [isTimePeriodSelectorOpen, setIsTimePeriodSelectorOpen] = useState(false);
   const [isCategorySelectorOpen, setIsCategorySelectorOpen] = useState(false);
   const [isTransactionSelectorOpen, setIsTransactionSelectorOpen] = useState(false);
-
 
   return (
     <div className="flex flex-col gap-y-5 p-5 
@@ -32,9 +30,7 @@ export function FilterSelection() {
               isTimePeriodSelectorOpen &&
               <button className="px-2"  >
                 <MdKeyboardArrowDown size={20} color="lightgray" />
-                <div className="absolute left-0 top-10 space-y-1.5 px-0.5 py-2 rounded shadow border-gray-300 border bg-white w-full z-50 ">
-                  <TimePeriodSelection setSelectedTimePeriod={setSelectedTimePeriod} />
-                </div>
+                <TimePeriodSelection setSelectedTimePeriod={setSelectedTimePeriod} />
               </button>
             }
 
@@ -53,9 +49,7 @@ export function FilterSelection() {
               isCategorySelectorOpen &&
               <button className="px-2"  >
                 <MdKeyboardArrowDown size={20} color="lightgray" />
-                <div className="absolute left-0 top-10 space-y-1.5 px-0.5 py-2 rounded shadow border-gray-300 border bg-white w-full z-50 ">
-                  <CategorySelection setSelectedCategory={setSelectedCategory} />
-                </div>
+                <CategorySelection setSelectedCategory={setSelectedCategory} />
               </button>
             }
 
@@ -75,9 +69,7 @@ export function FilterSelection() {
               isTransactionSelectorOpen &&
               <button className="px-2"  >
                 <MdKeyboardArrowDown size={20} color="lightgray" />
-                <div className="absolute left-0 top-10 space-y-1.5 px-0.5 py-2 rounded shadow border-gray-300 border bg-white w-full z-50">
-                  <TransactionType setSelectedTransactionType={setSelectedTransactionType} />
-                </div>
+                <TransactionType setSelectedTransactionType={setSelectedTransactionType} />
               </button>
             }
           </div>
