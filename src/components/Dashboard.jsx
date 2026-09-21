@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Nav } from "./Nav";
 import { Aside } from "./Aside";
 import { IoIosTrendingUp, IoIosTrendingDown } from "react-icons/io";
@@ -11,6 +11,9 @@ import { FilterMenu } from "./Dashboard/FilterMenu";
 
 export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transactions }) {
 
+  const [trasactionTypeFilter, setTransactionTypeFilter] = useState(1);
+  const [timePeriodFilter, setTimePeriodFilter] = useState(0);
+  const [categoryFilter, setCategoryFilter] = useState(0);
 
   return (
     <Fragment>
@@ -26,7 +29,10 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
               <p className="text-gray-500">Welcome back! Here's your final overview.</p>
             </div>
 
-            <FilterMenu />
+            <FilterMenu
+              setTimePeriodFilter={setTimePeriodFilter}
+              setTransactionTypeFilter={setTransactionTypeFilter}
+              setCategoryFilter={setCategoryFilter} />
 
           </div>
 
@@ -85,12 +91,8 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
 
             <RecentTransactions transactions={transactions} />
 
-
-
           </div>
-
         </section>
-
       </div >
 
     </Fragment >
