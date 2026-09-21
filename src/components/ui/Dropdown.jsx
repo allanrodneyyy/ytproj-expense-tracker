@@ -16,7 +16,6 @@ export function Dropdown({ icon, datas, style, id, title, handleOnChangeOnType }
 
   return (
     <div>
-
       {datas ?
         <select name={id} id={id} className={`${style} w-full`} onChange={id === 'type' ? e => handleOnChangeOnType(e.target.value) : undefined} >
           {datas.map((data) => {
