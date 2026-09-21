@@ -1,3 +1,4 @@
+import { expense_dropdown_data } from "../../data/expense_dropdown_data"
 import { transaction_type } from "../../data/transaction_type"
 
 export function RecentTransactions({ transactions }) {
@@ -27,6 +28,7 @@ export function RecentTransactions({ transactions }) {
         <tbody className="border border-gray-300">
           {transactions.map((transaction) => {
             const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type))
+            const category_text = expense_dropdown_data.find(data => data.id === Number(transaction.category));
 
             return (
               <tr key={transaction.id} >
@@ -37,13 +39,13 @@ export function RecentTransactions({ transactions }) {
                   {transaction_type_text.type}
                 </td>
                 <td className="text-center">
-                  { }
+                  {category_text.name}
                 </td>
                 <td className="text-right">
-                  Amount
+                  {transaction.amount}
                 </td>
                 <td className="text-center truncate">
-                  Description
+                  {transaction.description}
                 </td>
               </tr>
             )
