@@ -34,9 +34,13 @@ export function Transactions({ burgerIsOpen, handleOpen, setTransactions }) {
 
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
-    setTransactions(prev => [...prev, data]);
-
-
+    setTransactions(prev => {
+      console.log(prev);
+      if (prev)
+        return [...prev, data]
+      else
+        return [data];
+    });
   }
 
 

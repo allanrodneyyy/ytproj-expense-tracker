@@ -8,14 +8,7 @@ import './App.css'
 
 function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
-  const [transactions, setTransactions] = useState([{
-    id: '1',
-    date: '16-09-2007',
-    type: '1',
-    category: '3',
-    amount: '2000',
-    description: 'sample description'
-  }]);
+  const [transactions, setTransactions] = useState(null);
 
   const handleOpen = () => {
     !burgerIsOpen ? setBurgerIsOpen(true) : setBurgerIsOpen(false);
