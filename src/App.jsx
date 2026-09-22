@@ -12,7 +12,7 @@ function App() {
     id: '1',
     date: '16-09-2007',
     type: '1',
-    category: '1',
+    category: '3',
     amount: '2000',
     description: 'sample description'
   }]);

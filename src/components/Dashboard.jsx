@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Nav } from "./Nav";
 import { Aside } from "./Aside";
 import { IoIosTrendingUp, IoIosTrendingDown } from "react-icons/io";
@@ -11,9 +11,19 @@ import { FilterMenu } from "./Dashboard/FilterMenu";
 
 export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transactions }) {
 
-  const [trasactionTypeFilter, setTransactionTypeFilter] = useState(1);
   const [timePeriodFilter, setTimePeriodFilter] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState(0);
+  const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
+  const [filters, setFilters] = useState({});
+
+  useEffect(() => {
+    setFilters({
+      time: timePeriodFilter,
+      category: categoryFilter,
+      type: transactionTypeFilter
+    });
+  }, [timePeriodFilter, categoryFilter, transactionTypeFilter]);
+
 
   return (
     <Fragment>
@@ -89,7 +99,7 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
               <p className="border p-2 shadow border-gray-300 rounded-lg">Today</p>
             </div>
 
-            <RecentTransactions transactions={transactions} />
+            <RecentTransactions transactions={transactions} filters={filters} />
 
           </div>
         </section>

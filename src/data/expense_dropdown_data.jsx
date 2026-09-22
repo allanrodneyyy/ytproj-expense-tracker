@@ -1,25 +1,25 @@
 export const expense_dropdown_data = [{
-  id: 0,
+  id: 1,
   name: 'Food'
 }, {
-  id: 1,
+  id: 3,
   name: 'Transport'
 }, {
-  id: 2,
+  id: 4,
   name: 'Shopping'
 }, {
-  id: 3,
+  id: 5,
   name: 'Bills'
 }, {
-  id: 4,
+  id: 7,
   name: 'Rent'
 }, {
-  id: 5,
+  id: 9,
   name: 'Entertainment'
 }, {
-  id: 6,
+  id: 11,
   name: 'Healthcare'
 }, {
-  id: 7,
+  id: 100,
   name: 'Other'
 }]
