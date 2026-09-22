@@ -30,33 +30,34 @@ export function RecentTransactions({ transactions, filters }) {
             const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type))
             const category_text = expense_dropdown_data.find(data => data.id === Number(transaction.category));
 
-            // console.log(typeof transaction.category)
-            // console.log(typeof filters.category);
+            const textToReturn =
+              <tr key={transaction.id} >
+                <td className="text-center p-2">
+                  {transaction.date}
+                </td>
+                <td className="text-center">
+                  {transaction_type_text.type}
+                </td>
+                <td className="text-center">
+                  {category_text.name}
+                </td>
+                <td className="text-right">
+                  {transaction.amount}
+                </td>
+                <td className="text-center truncate">
+                  {transaction.description}
+                </td>
+              </tr>
 
-            console.log(transaction.category)
-            console.log(filters.category);
+            if (Number(filters.category) > 0) {
+              if (Number(transaction.category) === Number(filters.category)
+                && Number(transaction.type) === Number(filters.type)) {
+                return textToReturn;
+              }
+            } else {
+              if (Number(transaction.type) === Number(filters.type))
+                return textToReturn;
 
-            if (Number(transaction.category) === Number(filters.category)
-              && Number(transaction.type) === Number(filters.type)) {
-              return (
-                <tr key={transaction.id} >
-                  <td className="text-center p-2">
-                    {transaction.date}
-                  </td>
-                  <td className="text-center">
-                    {transaction_type_text.type}
-                  </td>
-                  <td className="text-center">
-                    {category_text.name}
-                  </td>
-                  <td className="text-right">
-                    {transaction.amount}
-                  </td>
-                  <td className="text-center truncate">
-                    {transaction.description}
-                  </td>
-                </tr>
-              )
             }
 
           })}
