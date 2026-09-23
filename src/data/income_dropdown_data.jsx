@@ -1,13 +1,13 @@
 export const income_dropdown_data = [{
-  id: 0,
+  id: 2,
   name: 'Salary'
 }, {
-  id: 1,
+  id: 7,
   name: 'Freelance'
 }, {
-  id: 2,
+  id: 9,
   name: 'Investment'
 }, {
-  id: 3,
+  id: 101,
   name: 'Others'
 }]

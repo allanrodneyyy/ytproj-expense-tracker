@@ -18,7 +18,6 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
 
   useEffect(() => {
     setFilters({
-      time: timePeriodFilter,
       category: categoryFilter,
       type: transactionTypeFilter
     });

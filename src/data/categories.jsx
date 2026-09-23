@@ -18,20 +18,17 @@ export const categories = [{
   name: 'Bills'
 }, {
   id: 6,
-  name: 'Salary'
-}, {
-  id: 7,
   name: 'Rent'
 }, {
-  id: 8,
+  id: 7,
   name: 'Freelance'
 }, , {
-  id: 9,
+  id: 8,
   name: 'Entertainment'
 }, {
-  id: 10,
+  id: 9,
   name: 'Investment'
 }, , {
-  id: 11,
+  id: 10,
   name: 'Healthcare'
 }]

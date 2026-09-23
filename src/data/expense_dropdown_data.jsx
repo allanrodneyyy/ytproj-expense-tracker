@@ -11,13 +11,13 @@ export const expense_dropdown_data = [{
   id: 5,
   name: 'Bills'
 }, {
-  id: 7,
+  id: 6,
   name: 'Rent'
 }, {
-  id: 9,
+  id: 8,
   name: 'Entertainment'
 }, {
-  id: 11,
+  id: 10,
   name: 'Healthcare'
 }, {
   id: 100,
