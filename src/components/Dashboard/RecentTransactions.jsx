@@ -40,7 +40,7 @@ export function RecentTransactions({ transactions, filters }) {
 
         <tbody className="border border-gray-300">
 
-          {filteredTransaction.length > 0 ?
+          {filteredTransaction?.length > 0 ?
             filteredTransaction.map((transaction) => {
 
               const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type));

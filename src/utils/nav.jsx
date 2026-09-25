@@ -18,7 +18,8 @@ export const nav = [{
 }, {
   id: 3,
   name: 'Analytics',
-  icon: <IoPieChartOutline />
+  icon: <IoPieChartOutline />,
+  link: '/analytics'
 }, {
   id: 4,
   name: 'Budget & Goals',
