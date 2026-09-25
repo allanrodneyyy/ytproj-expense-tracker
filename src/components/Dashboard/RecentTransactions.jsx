@@ -5,7 +5,15 @@ import { transaction_type } from "../../data/transaction_type"
 
 export function RecentTransactions({ transactions, filters }) {
 
-  console.log(filters);
+  const filteredTransaction = transactions && (Number(filters.category) > 0
+    ?
+    transactions.filter(
+      tran =>
+      (Number(tran.type) === Number(filters.type) &&
+        Number(tran.category) === Number(filters.category))
+    )
+    : transactions.filter(tran => Number(tran.type) === Number(filters.type)));
+
 
   return (
     <div className="overflow-auto">
@@ -32,8 +40,8 @@ export function RecentTransactions({ transactions, filters }) {
 
         <tbody className="border border-gray-300">
 
-          {transactions ?
-            transactions.map((transaction) => {
+          {filteredTransaction.length > 0 ?
+            filteredTransaction.map((transaction) => {
 
               const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type));
 
@@ -41,7 +49,7 @@ export function RecentTransactions({ transactions, filters }) {
                 income_dropdown_data.find(data => data.id === Number(transaction.category))
                 : expense_dropdown_data.find(data => data.id === Number(transaction.category));
 
-              const transactionToReturn =
+              return (
                 <tr key={transaction.id} >
                   <td className="text-center p-2">
                     {transaction.date}
@@ -59,14 +67,7 @@ export function RecentTransactions({ transactions, filters }) {
                     {transaction.description}
                   </td>
                 </tr>
-
-
-              if (Number(filters.category) === 0 && Number(transaction.type) === Number(filters.type))
-                return transactionToReturn
-              else if (Number(filters.category) > 0)
-                if ((Number(filters.category) === Number(transaction.category)
-                  && Number(filters.type) === Number(transaction.type)))
-                  return transactionToReturn
+              )
 
             }) :
 

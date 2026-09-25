@@ -11,7 +11,7 @@ import { FilterMenu } from "./Dashboard/FilterMenu";
 
 export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transactions }) {
 
-  const [timePeriodFilter, setTimePeriodFilter] = useState(0);
+  const [timePeriodFilter, setTimePeriodFilter] = useState(1);
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
@@ -20,6 +20,15 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
     category: categoryFilter,
     type: transactionTypeFilter
   };
+
+  // useEffect(() => {
+  //   const filters = {
+  //     time: timePeriodFilter,
+  //     category: categoryFilter,
+  //     type: transactionTypeFilter
+  //   };
+
+  // }, [transactions]);
 
   return (
     <Fragment>
