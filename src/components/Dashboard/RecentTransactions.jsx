@@ -5,6 +5,8 @@ import { transaction_type } from "../../data/transaction_type"
 
 export function RecentTransactions({ transactions, filters }) {
 
+  console.log(filters);
+
   return (
     <div className="overflow-auto">
       <table className="w-full">

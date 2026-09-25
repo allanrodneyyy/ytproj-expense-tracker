@@ -14,15 +14,12 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
   const [timePeriodFilter, setTimePeriodFilter] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
-  const [filters, setFilters] = useState({});
 
-  useEffect(() => {
-    setFilters({
-      category: categoryFilter,
-      type: transactionTypeFilter
-    });
-  }, [timePeriodFilter, categoryFilter, transactionTypeFilter]);
-
+  const filters = {
+    time: timePeriodFilter,
+    category: categoryFilter,
+    type: transactionTypeFilter
+  };
 
   return (
     <Fragment>
