@@ -25,9 +25,8 @@ function App() {
         <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} />
 
         <Routes>
-          <Route index element={<Dashboard handleOpen={handleOpen} burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} transactions={transactions} />} />
+          <Route index element={<Dashboard transactions={transactions} />} />
           <Route path="transactions" element={<Transactions
-            handleOpen={handleOpen} burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen}
             setTransactions={setTransactions}
           />} />
           <Route path="analytics" element={<AnalyticsPage />} />

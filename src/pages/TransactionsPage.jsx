@@ -8,7 +8,7 @@ import { transaction_type } from "../data/transaction_type";
 import { expense_dropdown_data } from "../data/expense_dropdown_data"
 import { income_dropdown_data } from "../data/income_dropdown_data";
 
-export function Transactions({ burgerIsOpen, handleOpen, setTransactions }) {
+export function Transactions({ setTransactions }) {
 
   const [numberOnly, setNumberOnly] = useState(0);
   const [type, setType] = useState(1);

@@ -9,7 +9,7 @@ import { RecentTransactions } from "./Dashboard/RecentTransactions";
 import { FilterMenu } from "./Dashboard/FilterMenu";
 
 
-export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transactions }) {
+export function Dashboard({ transactions }) {
 
   const [timePeriodFilter, setTimePeriodFilter] = useState(1);
   const [categoryFilter, setCategoryFilter] = useState(0);
@@ -21,14 +21,6 @@ export function Dashboard({ handleOpen, burgerIsOpen, setBurgerIsOpen, transacti
     type: transactionTypeFilter
   };
 
-  // useEffect(() => {
-  //   const filters = {
-  //     time: timePeriodFilter,
-  //     category: categoryFilter,
-  //     type: transactionTypeFilter
-  //   };
-
-  // }, [transactions]);
 
   return (
     <Fragment>
