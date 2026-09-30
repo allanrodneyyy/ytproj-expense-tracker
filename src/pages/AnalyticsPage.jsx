@@ -1,59 +1,31 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import Overview from "../components/Analytics/Overview";
 
 function AnalyticsPage() {
 
-  const [analyticsNav, setAnalyticsNav] =
-    useState([{
-      id: 0,
-      name: 'Overview',
-    }, {
-      id: 1,
-      name: 'Categories'
-    }, {
-      id: 2,
-      name: 'Trends'
-    }, {
-      id: 3,
-      name: 'Comparison'
-    }, {
-      id: 4,
-      name: 'Heatmap'
-    }]);
+  const [selectedNav, setSelectedNav] = useState(0);
 
-  // const analyticsNav = [{
-  //   id: 0,
-  //   name: 'Overview',
-  // }, {
-  //   id: 1,
-  //   name: 'Categories'
-  // }, {
-  //   id: 2,
-  //   name: 'Trends'
-  // }, {
-  //   id: 3,
-  //   name: 'Comparison'
-  // }, {
-  //   id: 4,
-  //   name: 'Heatmap'
-  // }]
-
-  const handleStyleOnClick = (id) => {
-    setAnalyticsNav((prev) =>
-      prev.map(data => {
-        if (Number(data.id) === Number(id))
-          return ({ ...data, clicked: true });
-        else
-          return ({ ...data, clicked: false });
-      })
-    );
-  }
-
-  console.log(analyticsNav);
+  const analyticsNav = [{
+    id: 0,
+    name: 'Overview'
+  }, {
+    id: 1,
+    name: 'Categories'
+  }, {
+    id: 2,
+    name: 'Trends'
+  }, {
+    id: 3,
+    name: 'Comparison'
+  }, {
+    id: 4,
+    name: 'Heatmap'
+  }]
 
 
   return (
     <Fragment>
-      <section className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50 min-h-screen border">
+      <section className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50 min-h-screen">
         <div className="  flex flex-col gap-y-5 w-full ">
           <div className="">
             <p className="font-bold text-3xl">Analyics & Report</p>
@@ -61,27 +33,42 @@ function AnalyticsPage() {
           </div>
 
           <header className="p-1 bg-gray-200 rounded-2xl">
-            <div className="grid grid-cols-3 sm:grid-cols-5 text-center justify-around">
-              {analyticsNav.map((nav, index) => (
-                <p onClick={() => handleStyleOnClick(nav.id)} key={nav.id}
-                  className={`${nav.clicked ? 'bg-white' : 'bg-gray-200'} p-1 rounded-2xl font-semibold text-sm`} >
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5   text-center justify-around">
+              {analyticsNav.map((nav) => (
+                <p onClick={() => setSelectedNav(nav.id)} key={nav.id}
+                  className={`${nav.id === selectedNav ? 'bg-white' : 'bg-gray-200'} p-1 rounded-2xl font-semibold text-sm`} >
                   {nav.name}
                 </p>
               ))}
             </div>
           </header>
         </div>
+        {selectedNav === 0 && (<Overview />)}
 
-        <div className="h-1/2 border">
-          <p>Container 1</p>
-        </div>
+        {/* <div className="relative min-h-screen space-y-2.5"> */}
 
-        <div className="h-1/2 border">
-          <p>Container 2</p>
-        </div>
+        {/* {analyticsNav.map((nav) => {
+            return (
+              nav.clicked && (
+                <div key={nav.id} className="border shadow border-gray-300 rounded-2xl h-1/2">
+                  <div className="p-5">
+                    <p className="font-semibold">Income vs Expense Trend</p>
+                    <p className="text-gray-500">Monthly financial overview</p>
+                  </div>
+                  <div className="h-[80%]">
+                    {nav.component}
+                  </div>
+
+                </div>
+              )
+            )
+          })} */}
+        {/* </div> */}
+
+
 
       </section>
-    </Fragment>
+    </Fragment >
   )
 }
 
