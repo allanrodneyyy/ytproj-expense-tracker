@@ -1,17 +1,17 @@
-import { Fragment, useEffect, useState } from "react";
-import { Nav } from "./Nav";
-import { Aside } from "./Aside";
+import { Fragment, useState } from "react";
 import { IoIosTrendingUp, IoIosTrendingDown } from "react-icons/io";
 import { SlWallet } from "react-icons/sl";
 import { TbCategory } from "react-icons/tb";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { RecentTransactions } from "./Dashboard/RecentTransactions";
 import { FilterMenu } from "./Dashboard/FilterMenu";
+import dayjs from "dayjs";
+import { sampleTimePeriod } from "../data/sampleTimePeriod";
 
 
 export function Dashboard({ transactions }) {
 
-  const [timePeriodFilter, setTimePeriodFilter] = useState(1);
+  const [timePeriodFilter, setTimePeriodFilter] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
@@ -20,7 +20,6 @@ export function Dashboard({ transactions }) {
     category: categoryFilter,
     type: transactionTypeFilter
   };
-
 
   return (
     <Fragment>

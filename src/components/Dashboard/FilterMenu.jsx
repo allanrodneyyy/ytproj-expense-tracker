@@ -1,6 +1,7 @@
 import { time_period } from "../../data/time_period"
 import { categories } from "../../data/categories"
 import { transaction_type } from "../../data/transaction_type"
+import { sampleTimePeriod } from "../../data/sampleTimePeriod"
 
 export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setCategoryFilter }) {
 
@@ -28,7 +29,7 @@ export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setC
       <div className="grid sm:grid-cols-2 grid-cols-1 md:grid-cols-3 gap-3">
         {filters.map((filter) => {
 
-          const filteredData = filter.id === 1 ? time_period : (filter.id === 2 ? categories : transaction_type)
+          const filteredData = filter.id === 1 ? time_period : (filter.id === 2 ? categories : transaction_type);
 
           return (
             <div key={filter.id} className="flex flex-col" >
