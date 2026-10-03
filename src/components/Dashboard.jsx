@@ -11,7 +11,9 @@ import { sampleTimePeriod } from "../data/sampleTimePeriod";
 
 export function Dashboard({ transactions }) {
 
-  const [timePeriodFilter, setTimePeriodFilter] = useState(0);
+  const MONTH = dayjs().month();
+
+  const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
@@ -34,7 +36,8 @@ export function Dashboard({ transactions }) {
           <FilterMenu
             setTimePeriodFilter={setTimePeriodFilter}
             setTransactionTypeFilter={setTransactionTypeFilter}
-            setCategoryFilter={setCategoryFilter} />
+            setCategoryFilter={setCategoryFilter}
+            timePeriodFilter={timePeriodFilter} />
 
         </div>
 

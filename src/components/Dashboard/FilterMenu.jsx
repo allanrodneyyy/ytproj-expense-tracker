@@ -3,7 +3,7 @@ import { categories } from "../../data/categories"
 import { transaction_type } from "../../data/transaction_type"
 import { sampleTimePeriod } from "../../data/sampleTimePeriod"
 
-export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setCategoryFilter }) {
+export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setCategoryFilter, timePeriodFilter }) {
 
   const filters = [{
     id: 1,
@@ -14,7 +14,7 @@ export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setC
   }, {
     id: 3,
     name: 'Transaction Type'
-  }]
+  }];
 
   const handleOnChange = (e, id) => {
     if (id === 1) setTimePeriodFilter(e.target.value);
@@ -40,10 +40,10 @@ export function FilterMenu({ setTransactionTypeFilter, setTimePeriodFilter, setC
                 onChange={(e) => handleOnChange(e, filter.id)}
               >
                 {
-                  filteredData.map((data) => {
+                  filteredData.map((data, index) => {
                     const dropdownValues = data.name || data.period || data.type;
                     return (
-                      <option key={data.id} value={data.id} > {dropdownValues}</option>
+                      <option key={data.id} value={data.id} selected={data.period ? timePeriodFilter === index : null} >{dropdownValues}</option>
                     )
                   })}
               </select>

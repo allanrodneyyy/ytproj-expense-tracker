@@ -2,17 +2,29 @@ import { useState } from "react";
 import { expense_dropdown_data } from "../../data/expense_dropdown_data"
 import { income_dropdown_data } from "../../data/income_dropdown_data";
 import { transaction_type } from "../../data/transaction_type"
+import dayjs from "dayjs";
+
 
 export function RecentTransactions({ transactions, filters }) {
 
-  const filteredTransaction = transactions && (Number(filters.category) > 0
-    ?
-    transactions.filter(
-      tran =>
-      (Number(tran.type) === Number(filters.type) &&
-        Number(tran.category) === Number(filters.category))
-    )
-    : transactions.filter(tran => Number(tran.type) === Number(filters.type)));
+
+  const FILTER_START_DATE = dayjs().month(Number(filters.time)).startOf('month').format('YYYY-MM-DD');
+  const FILTER_END_DATE = dayjs().month(Number(filters.time)).endOf('month').format('YYYY-MM-DD');
+
+  const FILTER_TRANSACTION = transactions && (
+    transactions.filter((tran) => {
+      //This is when the category is all categories but with type and date.
+      if (Number(filters.category) === 0)
+        return (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.type) === Number(filters.type));
+
+      //For filtering type
+      const TYPE_FILTER = (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.type) === Number(filters.type));
+      //For filtering category
+      const CATEGORY_FILTER = (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.category) === Number(filters.category));
+
+      return TYPE_FILTER && CATEGORY_FILTER
+    })
+  );
 
 
   return (
@@ -40,8 +52,8 @@ export function RecentTransactions({ transactions, filters }) {
 
         <tbody className="border border-gray-300">
 
-          {filteredTransaction?.length > 0 ?
-            filteredTransaction.map((transaction) => {
+          {FILTER_TRANSACTION?.length > 0 ?
+            FILTER_TRANSACTION.map((transaction) => {
 
               const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type));
 
