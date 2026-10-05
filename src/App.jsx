@@ -9,7 +9,7 @@ import { Aside } from './components/Aside';
 
 function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
-  const [transactions, setTransactions] = useState(null);
+  const [transactions, setTransactions] = useState([]);
 
   const handleOpen = () => {
     !burgerIsOpen ? setBurgerIsOpen(true) : setBurgerIsOpen(false);

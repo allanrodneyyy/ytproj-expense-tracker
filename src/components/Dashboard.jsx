@@ -1,12 +1,10 @@
 import { Fragment, useState } from "react";
-import { IoIosTrendingUp, IoIosTrendingDown } from "react-icons/io";
-import { SlWallet } from "react-icons/sl";
-import { TbCategory } from "react-icons/tb";
-import { HiOutlineCurrencyDollar } from "react-icons/hi2";
+
 import { RecentTransactions } from "./Dashboard/RecentTransactions";
 import { FilterMenu } from "./Dashboard/FilterMenu";
 import dayjs from "dayjs";
 import { sampleTimePeriod } from "../data/sampleTimePeriod";
+import SmallBoxes from "./Dashboard/SmallBoxes";
 
 
 export function Dashboard({ transactions }) {
@@ -22,6 +20,8 @@ export function Dashboard({ transactions }) {
     category: categoryFilter,
     type: transactionTypeFilter
   };
+
+  console.log(transactions);
 
   return (
     <Fragment>
@@ -41,47 +41,7 @@ export function Dashboard({ transactions }) {
 
         </div>
 
-        <div className="grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 grid-cols-2 gap-5
-              text-xs md:text-sm">
-          <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
-            <div className="flex justify-between mb-5 items-center">
-              <p className="font-semibold text-sm">Total Income</p>
-              <IoIosTrendingUp color="green" />
-            </div>
-            <p className="text-green-600 font-bold">$500</p>
-          </div>
-          <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
-            <div className="flex justify-between mb-5 items-center">
-              <p className="font-semibold text-sm">Total Expense</p>
-              <IoIosTrendingDown color="red" />
-            </div>
-            <p className="text-red-600 font-bold">$500</p>
-          </div>
-
-          <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
-            <div className="flex justify-between mb-5 items-center">
-              <p className="font-semibold text-sm">Balance</p>
-              <SlWallet color="blue" />
-            </div>
-            <p className="text-blue-600 font-bold">$500</p>
-          </div>
-
-          <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
-            <div className="flex justify-between mb-5 items-center">
-              <p className="font-semibold ">Top Category</p>
-              <TbCategory color="purple" />
-            </div>
-            <p className="text-purple-600 font-bold">$500</p>
-          </div>
-
-          <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
-            <div className="flex justify-between mb-5 items-center">
-              <p className="font-semibold text-sm">Avg. Daily Spend</p>
-              <HiOutlineCurrencyDollar color="red" />
-            </div>
-            <p className="text-orange-600 font-bold">$500</p>
-          </div>
-        </div>
+        <SmallBoxes transactions={transactions} />
 
 
         <div className="flex flex-col gap-y-5 p-5 
