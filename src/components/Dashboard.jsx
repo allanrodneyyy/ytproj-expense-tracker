@@ -15,13 +15,14 @@ export function Dashboard({ transactions }) {
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
+
+  const [topCategory, setTopCategory] = useState([])
+
   const filters = {
     time: timePeriodFilter,
     category: categoryFilter,
     type: transactionTypeFilter
   };
-
-  console.log(transactions);
 
   return (
     <Fragment>
@@ -41,7 +42,7 @@ export function Dashboard({ transactions }) {
 
         </div>
 
-        <SmallBoxes transactions={transactions} />
+        <SmallBoxes transactions={transactions} setTopCategory={setTopCategory} topCategory={topCategory} />
 
 
         <div className="flex flex-col gap-y-5 p-5 
