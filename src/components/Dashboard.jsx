@@ -14,8 +14,6 @@ export function Dashboard({ transactions }) {
   const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
-
-
   const [topCategory, setTopCategory] = useState([])
 
   const filters = {

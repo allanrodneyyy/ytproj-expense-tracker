@@ -14,10 +14,6 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
   });
 
 
-
-
-
-
   useEffect(() => {
     let incomeHolder = 0;
     let expenseHolder = 0;
@@ -33,8 +29,9 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
       totalIncome: incomeHolder,
       totalExpense: expenseHolder,
       totalBalance: incomeHolder - expenseHolder
+
     })
-    findTopCategory()
+    findTopCategory();
 
   }, [transactions]);
 
@@ -63,25 +60,25 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
   //   .slice(0, 1);
   // }
 
-  const sampleData = [{
-    date: '2026-10-04',
-    type: '1',
-    category: '7',
-    amount: '5',
-    description: 'Sample Description'
-  }, {
-    date: '2026-10-04',
-    type: '1',
-    category: '8',
-    amount: '5',
-    description: 'Sample Description'
-  }, {
-    date: '2026-10-04',
-    type: '1',
-    category: '8',
-    amount: '5',
-    description: 'Sample Description'
-  }]
+  // const sampleData = [{
+  //   date: '2026-10-04',
+  //   type: '1',
+  //   category: '7',
+  //   amount: '5',
+  //   description: 'Sample Description'
+  // }, {
+  //   date: '2026-10-04',
+  //   type: '1',
+  //   category: '8',
+  //   amount: '5',
+  //   description: 'Sample Description'
+  // }, {
+  //   date: '2026-10-04',
+  //   type: '1',
+  //   category: '8',
+  //   amount: '5',
+  //   description: 'Sample Description'
+  // }]
 
 
 
@@ -101,12 +98,13 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
       return acc;
     }, [])
 
+    //Logic for finding the top category within the object
     const max = results.reduce((prev, accCurr) => {
       return (prev && prev.amount > accCurr.amount) ? prev : accCurr
     }, [])
+    const TOP_CATEGORY = categories.find((data) => Number(data.id) === Number(max.id));
 
-
-    setTopCategory(results);
+    setTopCategory(TOP_CATEGORY.name);
   }
 
 

@@ -22,13 +22,13 @@ export const categories = [{
 }, {
   id: 7,
   name: 'Freelance'
-}, , {
+}, {
   id: 8,
   name: 'Entertainment'
 }, {
   id: 9,
   name: 'Investment'
-}, , {
+}, {
   id: 10,
   name: 'Healthcare'
 }]
