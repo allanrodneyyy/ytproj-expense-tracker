@@ -35,53 +35,6 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
 
   }, [transactions]);
 
-  // function findTopCategory() {
-  // //Looping every transaction
-  // //Checking if the category is in the top holder
-  // //If not, push.
-  // //If yes, add amount
-  // transactions.forEach((data) => {
-  //   let result = topCategory.find((cat_id) => Number(cat_id.id) === Number(data.category));
-  //   if (!result) {
-  //     setTopCategory([{ id: data.category, amount: 1 }])
-  //     // setTopCategory([{
-  //     //   ...topCategory,
-  //     //   id: data.category,
-  //     //   amount: 1
-  //     // }])
-  //   }
-  //   else
-  //     setTopCategory(prev => [...prev, { id: data.category, amount: 1 }])
-  // })
-
-  //Adjust the slice for top 
-  // const topThreeCategory = topCategory
-  //   .sort((a, b) => b.amount - a.amount)
-  //   .slice(0, 1);
-  // }
-
-  // const sampleData = [{
-  //   date: '2026-10-04',
-  //   type: '1',
-  //   category: '7',
-  //   amount: '5',
-  //   description: 'Sample Description'
-  // }, {
-  //   date: '2026-10-04',
-  //   type: '1',
-  //   category: '8',
-  //   amount: '5',
-  //   description: 'Sample Description'
-  // }, {
-  //   date: '2026-10-04',
-  //   type: '1',
-  //   category: '8',
-  //   amount: '5',
-  //   description: 'Sample Description'
-  // }]
-
-
-
 
   function findTopCategory() {
     const results = transactions.reduce((acc, curr) => {
@@ -104,7 +57,7 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
     }, [])
     const TOP_CATEGORY = categories.find((data) => Number(data.id) === Number(max.id));
 
-    setTopCategory(TOP_CATEGORY.name);
+    setTopCategory(TOP_CATEGORY ? TOP_CATEGORY.name : 'N/A');
   }
 
 

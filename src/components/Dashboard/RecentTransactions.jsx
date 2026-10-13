@@ -3,6 +3,7 @@ import { expense_dropdown_data } from "../../data/expense_dropdown_data"
 import { income_dropdown_data } from "../../data/income_dropdown_data";
 import { transaction_type } from "../../data/transaction_type"
 import dayjs from "dayjs";
+import { Paginate_Recent } from "./Recent Transactions/Paginate_Recent";
 
 
 export function RecentTransactions({ transactions, filters }) {
@@ -28,7 +29,7 @@ export function RecentTransactions({ transactions, filters }) {
 
 
   return (
-    <div className="overflow-auto">
+    <div className="overflow-auto flex flex-col ">
       <table className="w-full">
         <thead className="border border-gray-300">
           <tr>
@@ -90,6 +91,9 @@ export function RecentTransactions({ transactions, filters }) {
 
         </tbody>
       </table>
+
+      <Paginate_Recent transactions={transactions} />
+
     </div >
   )
 }

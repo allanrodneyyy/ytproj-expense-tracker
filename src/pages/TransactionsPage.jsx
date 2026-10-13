@@ -1,32 +1,16 @@
 import { Fragment, useState } from "react";
-import { Aside } from "../components/Aside";
-import { Nav } from "../components/Nav";
-import { Dropdown } from "../components/ui/Dropdown";
-import { MdKeyboardArrowDown } from "react-icons/md";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import { transaction_type } from "../data/transaction_type";
 import { expense_dropdown_data } from "../data/expense_dropdown_data"
 import { income_dropdown_data } from "../data/income_dropdown_data";
-
+import { AddTransaction } from "../components/Transactions/AddTransaction";
 export function Transactions({ setTransactions }) {
 
   const [numberOnly, setNumberOnly] = useState(0);
-  const [type, setType] = useState(1);
-  const [dropDownData, setDropdownData] = useState(null);
+  // const [dropDownData, setDropdownData] = useState([]);
+  const [typeId, setTypeId] = useState(1);
+  const [dateIsInvalid, setDateIsInvalid] = useState(false);
+  const [amountIsInvalid, setAmountIsInvalid] = useState(false);
 
-  const handleNumbers = (e) => {
-    const basePriceCents = e.target.value;
-    setNumberOnly(basePriceCents);
-  }
-
-  const handleOnChangeOnType = (optionId) => {
-    const id = Number(optionId);
-    if (Number(id) === 1)
-      setDropdownData(income_dropdown_data);
-    else
-      setDropdownData(expense_dropdown_data);
-
-  }
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -34,26 +18,29 @@ export function Transactions({ setTransactions }) {
 
     const formData = new FormData(form);
     const data = Object.fromEntries(formData);
-    setTransactions(prev => {
-      if (prev)
-        return [...prev, data]
-      else
-        return [data];
-    });
+
+    if (!data.date) {
+      setDateIsInvalid(true);
+      return
+    }
+
+    console.log(!data.amount);
+    if (Number(data.amount) <= 0 || typeof (data.amount) === 'String') {
+      setAmountIsInvalid(true)
+      console.log(data.amount);
+    }
+
+    // setTransactions(prev => {
+    //   if (prev)
+    //     return [...prev, data]
+    //   else
+    //     return [data];
+    // });
+
   }
-
-
 
   return (
     <Fragment>
-      {/* <Nav handleOpen={handleOpen} />
-      <div className='flex sm:static relative'>
-        <Aside burgerIsOpen={burgerIsOpen} />
-
-      </div> */}
-
-
-
       <div className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50">
         <div className=" max-w-2xl w-full mx-auto space-y-6 ">
           <header className="">
@@ -70,37 +57,48 @@ export function Transactions({ setTransactions }) {
 
             <div className="grid grid-cols-1 gap-2">
               <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold" htmlFor="date">Date</label>
-                <input className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" type="date" name="date" id="date" />
+                <div className="flex justify-between">
+                  <label className="text-sm font-semibold" htmlFor="date">Date</label>
+                  <p>*</p>
+                </div>
+
+                <input className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" type="date" name="date" id="date" onChange={() => setDateIsInvalid(false)} />
+                <p className={`text-xs text-red-500 ${dateIsInvalid ? 'block' : 'hidden'}`}>Please enter date</p>
               </div>
 
               <div className="flex flex-col gap-1">
                 <label className="text-sm font-semibold" htmlFor="type">Type</label>
-                <Dropdown icon={<MdKeyboardArrowDown />}
-                  datas={transaction_type}
-                  handleOnChangeOnType={handleOnChangeOnType}
-                  type={type}
-                  style={"flex justify-between items-center px-2 py-1 border border-gray-300 rounded-lg bg-gray-100"}
-                  id={"type"} title={"Type"}
-                />
+                <select className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="type" id="type" onChange={(e) => setTypeId(e.target.value)}>
+                  <option value='1'>Income</option>
+                  <option value='2'>Expense</option>
+                </select>
               </div>
 
               <div className="flex flex-col gap-1">
                 <label className="text-sm font-semibold" htmlFor="category">Category</label>
-                <Dropdown icon={<MdKeyboardArrowDown />}
-                  datas={dropDownData ? dropDownData : income_dropdown_data}
-                  style={" flex justify-between items-center px-2 py-1 border border-gray-300 rounded-lg bg-gray-100"}
-                  id={"category"} title={"Select Category"}
-                />
+                <select className="flex justify-between items-center px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="category" id="category" onChange={(e) => setTypeId(e.target.value)} >
+                  {
+                    typeId == 1 ?
+                      income_dropdown_data.map((data) => (
+                        <option key={data.id} value={data.id}>{data.name}</option>
+                      ))
+                      :
+                      expense_dropdown_data.map((data) => (
+                        <option key={data.id} value={data.id}>{data.name}</option>
+                      ))
+                  }
+                </select>
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold" htmlFor="amount">Amount</label>
+                <div className="flex justify-between">
+                  <label className="text-sm font-semibold" htmlFor="amount">Amount</label>
+                  <p>*</p>
+                </div>
                 <input className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100"
-                  type="number" name="amount" id="amount" inputMode="decimal"
-                  value={numberOnly}
-                  onChange={handleNumbers}
+                  type="number" name="amount" id="amount"
                 />
+                <p className={`text-xs text-red-500 ${amountIsInvalid ? 'block' : 'hidden'}`}>Please enter valid amount</p>
               </div>
 
               <div className="flex flex-col gap-1">
@@ -121,7 +119,7 @@ export function Transactions({ setTransactions }) {
 
           </form>
         </div>
-      </div>
+      </div >
       {/*         
       <div className='flex sm:static relative'>
         <Aside burgerIsOpen={burgerIsOpen} />
@@ -129,6 +127,6 @@ export function Transactions({ setTransactions }) {
 
       </div> */}
 
-    </Fragment>
+    </Fragment >
   );
 }
