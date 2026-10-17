@@ -43,18 +43,15 @@ export function Dashboard({ transactions }) {
         <SmallBoxes transactions={transactions} setTopCategory={setTopCategory} topCategory={topCategory} />
 
 
-        <div className="flex flex-col gap-y-5 p-5 
+        <div className="grid grid-rows-1 sm:flex sm:flex-col gap-y-5 p-5 
         border-gray-300 border rounded-xl shadow-sm bg-white h-full">
           <div className="flex items-center justify-between">
             <div>
-              <p>Recent Transactions</p>
+              <p className="font-bold">Recent Transactions</p>
               <p className="text-gray-500">Your latest financial activities</p>
             </div>
-            <p className="border p-2 shadow border-gray-300 rounded-lg">Today</p>
           </div>
-
           <RecentTransactions transactions={transactions} filters={filters} />
-
         </div>
       </section>
 

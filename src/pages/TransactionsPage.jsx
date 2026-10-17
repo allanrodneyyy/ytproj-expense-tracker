@@ -3,6 +3,9 @@ import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { expense_dropdown_data } from "../data/expense_dropdown_data"
 import { income_dropdown_data } from "../data/income_dropdown_data";
 import { AddTransaction } from "../components/Transactions/AddTransaction";
+import { ToastContainer, toast, Flip } from 'react-toastify';
+import { Toast } from "../utils/Toast";
+
 export function Transactions({ setTransactions }) {
 
   const [numberOnly, setNumberOnly] = useState(0);
@@ -10,6 +13,7 @@ export function Transactions({ setTransactions }) {
   const [typeId, setTypeId] = useState(1);
   const [dateIsInvalid, setDateIsInvalid] = useState(false);
   const [amountIsInvalid, setAmountIsInvalid] = useState(false);
+  const toast = new Toast();
 
 
   function handleSubmit(e) {
@@ -24,18 +28,18 @@ export function Transactions({ setTransactions }) {
       return
     }
 
-    console.log(!data.amount);
     if (Number(data.amount) <= 0 || typeof (data.amount) === 'String') {
       setAmountIsInvalid(true)
-      console.log(data.amount);
     }
 
-    // setTransactions(prev => {
-    //   if (prev)
-    //     return [...prev, data]
-    //   else
-    //     return [data];
-    // });
+    setTransactions(prev => {
+      if (prev)
+        return [...prev, data]
+      else
+        return [data];
+    });
+
+    toast.success('Task added successfully.');
 
   }
 
@@ -116,6 +120,20 @@ export function Transactions({ setTransactions }) {
                 Save Transaction
               </button>
             </div>
+
+            <ToastContainer
+              position="bottom-right"
+              autoClose={3000}
+              hideProgressBar
+              newestOnTop={false}
+              closeOnClick={false}
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="light"
+              transition={Flip}
+            />
 
           </form>
         </div>

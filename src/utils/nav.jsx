@@ -7,23 +7,23 @@ import { IoSettingsOutline } from "react-icons/io5";
 export const nav = [{
   id: 0,
   name: 'Dashboard',
-  icon: <RxDashboard />,
+  icon: <RxDashboard size={20} />,
   link: '/',
 }, {
   id: 1,
   name: 'Add Transaction',
-  icon: <GoPlus />,
+  icon: <GoPlus size={20} />,
   link: '/transactions'
 
 }, {
   id: 3,
   name: 'Analytics',
-  icon: <IoPieChartOutline />,
+  icon: <IoPieChartOutline size={20} />,
   link: '/analytics'
 }, {
   id: 4,
   name: 'Budget & Goals',
-  icon: <FiTarget />
+  icon: <FiTarget size={20} />
 }, {
   id: 5,
   name: 'Settings',

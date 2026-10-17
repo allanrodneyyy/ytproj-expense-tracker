@@ -29,8 +29,8 @@ export function RecentTransactions({ transactions, filters }) {
 
 
   return (
-    <div className="overflow-auto flex flex-col ">
-      <table className="w-full">
+    <div className="overflow-x-auto">
+      <table className="sm:w-full">
         <thead className="border border-gray-300">
           <tr>
             <th className="p-2 border-r border-r-gray-300">
@@ -92,7 +92,7 @@ export function RecentTransactions({ transactions, filters }) {
         </tbody>
       </table>
 
-      <Paginate_Recent transactions={transactions} />
+      {/* <Paginate_Recent transactions={transactions} /> */}
 
     </div >
   )
