@@ -29,7 +29,7 @@ function App() {
           <Route path="transactions" element={<Transactions
             setTransactions={setTransactions}
           />} />
-          <Route path="analytics" element={<AnalyticsPage />} />
+          <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
         </Routes>
       </div>
 

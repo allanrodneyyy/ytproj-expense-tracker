@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Overview from "../components/Analytics/Overview";
 
-function AnalyticsPage() {
+function AnalyticsPage({ transactions }) {
 
   const [selectedNav, setSelectedNav] = useState(0);
 
@@ -28,7 +28,7 @@ function AnalyticsPage() {
       <section className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50 min-h-screen">
         <div className="  flex flex-col gap-y-5 w-full ">
           <div className="">
-            <p className="font-bold text-3xl">Analyics & Report</p>
+            <p className="font-bold text-3xl">Analytics & Report</p>
             <p className="text-gray-500">Comprehensive insights into your spending habits.</p>
           </div>
 
@@ -43,7 +43,7 @@ function AnalyticsPage() {
             </div>
           </header>
         </div>
-        {selectedNav === 0 && (<Overview />)}
+        {selectedNav === 0 && (<Overview transactions={transactions} />)}
 
         {/* <div className="relative min-h-screen space-y-2.5"> */}
 

@@ -9,7 +9,6 @@ export function Aside({ burgerIsOpen, setBurgerIsOpen }) {
   const [navigationId, setNavigationId] = useState(0);
 
   const handleNavigate = (link, id) => {
-    console.log('Here');
     navigate(link);
     setNavigationId(id);
     setBurgerIsOpen(prev => !prev);

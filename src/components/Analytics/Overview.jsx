@@ -9,6 +9,8 @@ import {
   plugins,
   layouts,
 } from 'chart.js'
+import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2'
 
 ChartJS.register(
@@ -20,8 +22,89 @@ ChartJS.register(
   Legend
 )
 
-function Overview({ key }) {
+function Overview({ transactions }) {
+  const [viewId, setViewId] = useState('daily');
+  const [income, setIncome] = useState({})
+  const [expense, setExpense] = useState({})
+  const [incomeDaily, setIncomeDaily] = ([]);
+  let holder = []
 
+
+  const handleOverview = (e) => {
+    setViewId(e.target.id);
+  }
+
+  useEffect(() => {
+    if (viewId === 'monthly')
+      handleMonthlyView();
+
+    if (viewId === 'daily')
+      handleDailyView();
+
+  }, [viewId, transactions]);
+
+  function handleMonthlyView() {
+    const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
+    const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
+
+    setIncome(transactions.reduce((acc, curr) => {
+      if (!acc.income)
+        acc.income = 0;
+
+      if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 1)
+        acc.income += Number(curr.amount)
+
+      return acc;
+    }, {}))
+
+    setExpense(transactions.reduce((acc, curr) => {
+      if (!acc.expense)
+        acc.expense = 0;
+
+      if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 2)
+        acc.expense += Number(curr.amount)
+
+      return acc;
+    }, {}))
+  }
+
+
+
+
+  function handleDailyView() {
+    const FILTER_END_DATE = dayjs().date();
+    for (let index = 0; index < Number(FILTER_END_DATE); index++) {
+      let amountHolder = 0;
+      const FILTER_START_DATE = dayjs().date(index).format('YYYY-MM-DD');
+
+      //This is for calculation of amount in trnasactions array.
+      const result = transactions.filter((data) => {
+        const finder = holder.find((x) => x.date === FILTER_START_DATE);
+        if ((data.date === FILTER_START_DATE) && !finder) {
+          amountHolder += Number(data.amount);
+        }
+      });
+
+      //If result has values, it will check the the temp holder and validate the date
+      //If the date is exisiting in holder, not pushing but adding the amount.
+      if (result) {
+        const finder = holder.find((x) => x.date === FILTER_START_DATE);
+        if (!finder)
+          holder.push({
+            date: FILTER_START_DATE,
+            amount: Number(amountHolder)
+          })
+        else
+          finder.amount += Number(amountHolder)
+      }
+
+    }
+  }
+
+
+
+
+  //Options for the Bar chart
   const options = {
     responsive: true,
     maintainAspectRatio: false,
@@ -34,36 +117,45 @@ function Overview({ key }) {
       padding: 30
     }
   };
-
-  const labels = ['June', 'July'];
-
+  //Label for the bar chart
+  const labels = [dayjs().format('MMMM')];
+  //Data, datasets for the barchart
   const data = {
     labels,
     datasets: [
       {
         label: 'Income',
-        data: [120, 10, 150, 10, 20, 30],
+        data: Object.values(income),
         backgroundColor: 'rgba(0,187,119)',
       },
       {
         label: 'Expense',
-        data: [20, 30, 50, 10, 50],
+        data: Object.values(expense),
         backgroundColor: 'rgba(205,28,24)',
-
-      },
+      }
     ],
   };
 
 
+
   return (
     <div className="relative min-h-screen space-y-2.5">
-      <div key={key} className="border shadow border-gray-300 rounded-2xl h-1/2">
-        <div className="p-5">
-          <p className="font-semibold">Income vs Expense Trend</p>
-          <p className="text-gray-500">Monthly financial overview</p>
+      <div className="border shadow border-gray-300 rounded-2xl h-1/2">
+        <div className="p-5 flex justify-between items-center">
+          <div>
+            <p className="font-semibold">Income vs Expense Trend</p>
+            <p className="text-gray-500">Monthly financial overview</p>
+          </div>
+          <div className='flex gap-2 items-center'>
+            <p className='border p-2 border-gray-300 rounded-xl' id={'daily'} onClick={handleOverview}>Daily</p>
+            <p className='border p-2 border-gray-300 rounded-xl' id={'monthly'} onClick={handleOverview}>Monthly</p>
+          </div>
+
         </div>
         <div className="h-[80%]">
-          <Bar options={options} data={data} />
+          {transactions.length > 0 ? <Bar options={options} data={data} />
+            : <p>No transactions so far this month</p>
+          }
         </div>
       </div>
     </div>
