@@ -26,7 +26,7 @@ function Overview({ transactions }) {
   const [viewId, setViewId] = useState('daily');
   const [income, setIncome] = useState({})
   const [expense, setExpense] = useState({})
-  const [incomeDaily, setIncomeDaily] = ([]);
+  const [incomeDaily, setIncomeDaily] = useState([]);
   let holder = []
 
 
@@ -41,7 +41,9 @@ function Overview({ transactions }) {
     if (viewId === 'daily')
       handleDailyView();
 
+
   }, [viewId, transactions]);
+
 
   function handleMonthlyView() {
     const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
@@ -69,40 +71,39 @@ function Overview({ transactions }) {
   }
 
 
-
-
   function handleDailyView() {
     const FILTER_END_DATE = dayjs().date();
-    for (let index = 0; index < Number(FILTER_END_DATE); index++) {
-      let amountHolder = 0;
-      const FILTER_START_DATE = dayjs().date(index).format('YYYY-MM-DD');
+    for (let index = 1; index < Number(FILTER_END_DATE); index++) {
+      let incomeHolder = 0;
+      let expenseHolder = 0;
+      const FILTER_START_DATE = dayjs().date(index).add(1, 'day').format('YYYY-MM-DD');
 
       //This is for calculation of amount in trnasactions array.
-      const result = transactions.filter((data) => {
-        const finder = holder.find((x) => x.date === FILTER_START_DATE);
-        if ((data.date === FILTER_START_DATE) && !finder) {
-          amountHolder += Number(data.amount);
-        }
+      transactions.filter((data) => {
+        if (data.date === FILTER_START_DATE && Number(data.type) === 1)
+          incomeHolder += Number(data.amount);
+        else if (data.date === FILTER_START_DATE && Number(data.type) === 2)
+          expenseHolder += Number(data.amount);
       });
 
-      //If result has values, it will check the the temp holder and validate the date
+      const finder = holder.find((x) => x.date === FILTER_START_DATE);
+
       //If the date is exisiting in holder, not pushing but adding the amount.
-      if (result) {
-        const finder = holder.find((x) => x.date === FILTER_START_DATE);
-        if (!finder)
-          holder.push({
-            date: FILTER_START_DATE,
-            amount: Number(amountHolder)
-          })
+      if (!finder) {
+        holder[FILTER_START_DATE] = {
+          income: incomeHolder,
+          expense: expenseHolder
+        }
+      } else {
+        if (Number(finder.type) === 1)
+          finder.income = Number(incomeHolder)
         else
-          finder.amount += Number(amountHolder)
+          finder.expense = Number(expenseHolder)
       }
 
     }
+    setIncomeDaily(holder);
   }
-
-
-
 
   //Options for the Bar chart
   const options = {
@@ -118,19 +119,19 @@ function Overview({ transactions }) {
     }
   };
   //Label for the bar chart
-  const labels = [dayjs().format('MMMM')];
+  const labels = viewId === 'monthly' ? [dayjs().format('MMMM')] : Object.keys(incomeDaily);
   //Data, datasets for the barchart
   const data = {
     labels,
     datasets: [
       {
         label: 'Income',
-        data: Object.values(income),
+        data: viewId === 'monthly' ? Object.values(income) : Object.values(incomeDaily).map((data) => data.income),
         backgroundColor: 'rgba(0,187,119)',
       },
       {
         label: 'Expense',
-        data: Object.values(expense),
+        data: viewId === 'monthly' ? Object.values(expense) : Object.values(incomeDaily).map((data) => data.expense),
         backgroundColor: 'rgba(205,28,24)',
       }
     ],
