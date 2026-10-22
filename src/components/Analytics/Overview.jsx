@@ -140,16 +140,24 @@ function Overview({ transactions }) {
 
 
   return (
-    <div className="relative min-h-screen space-y-2.5">
-      <div className="border shadow border-gray-300 rounded-2xl h-1/2">
-        <div className="p-5 flex justify-between items-center">
+    <div className="relative h-1/2 space-y-2.5">
+      <div className="sm:h-full h-full border shadow border-gray-300 rounded-2xl">
+        <div className="p-5 flex justify-between items-center flex-wrap gap-2">
           <div>
             <p className="font-semibold">Income vs Expense Trend</p>
             <p className="text-gray-500">Monthly financial overview</p>
           </div>
-          <div className='flex gap-2 items-center'>
-            <p className='border p-2 border-gray-300 rounded-xl' id={'daily'} onClick={handleOverview}>Daily</p>
-            <p className='border p-2 border-gray-300 rounded-xl' id={'monthly'} onClick={handleOverview}>Monthly</p>
+          <div className='flex items-center bg-gray-200 p-1 rounded-2xl shadow'>
+            <p className={`rounded-2xl px-3 py-1 border-gray-300 
+              ${viewId === 'daily' ? 'bg-white' : 'bg-gray-200'}`}
+              id={'daily'} onClick={handleOverview}>
+              Daily
+            </p>
+            <p className={`px-3 py-1 border-gray-300 rounded-2xl 
+              ${viewId === 'monthly' ? 'bg-white' : 'bg-gray-200'}`}
+              id={'monthly'} onClick={handleOverview}>
+              Monthly
+            </p>
           </div>
 
         </div>

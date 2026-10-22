@@ -33,7 +33,7 @@ function AnalyticsPage({ transactions }) {
           </div>
 
           <header className="p-1 bg-gray-200 rounded-2xl">
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5   text-center justify-around">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 text-center justify-around">
               {analyticsNav.map((nav) => (
                 <p onClick={() => setSelectedNav(nav.id)} key={nav.id}
                   className={`${nav.id === selectedNav ? 'bg-white' : 'bg-gray-200'} p-1 rounded-2xl font-semibold text-sm`} >
