@@ -2,6 +2,7 @@ import { Dashboard } from './components/Dashboard';
 import { Transactions } from './pages/TransactionsPage';
 import { Routes, Route } from 'react-router'
 import { Fragment, useEffect, useState } from 'react'
+import dayjs from "dayjs";
 import './App.css'
 import AnalyticsPage from './pages/AnalyticsPage';
 import { Nav } from './components/Nav';
@@ -12,16 +13,37 @@ function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
+  //For filtering data
+  const MONTH = dayjs().month();
+  const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
+  const [categoryFilter, setCategoryFilter] = useState(0);
+  const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
+
+  const filters = {
+    FILTER_START_DATE: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
+    FILTER_END_DATE: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
+    category: categoryFilter,
+    type: transactionTypeFilter
+  };
+
 
   const loadTransactions = async () => {
-    const response = await axios.get('/api/transactions');
+    const response = await axios.get('/api/transactions', {
+      params: {
+        start: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
+        end: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
+        category: categoryFilter,
+        type: transactionTypeFilter
+      }
+    });
     setTransactions(response.data);
+    console.log(response.data);
     setLoading(false);
   }
 
   useEffect(() => {
     loadTransactions();
-  }, [transactions])
+  }, [])
 
   const handleOpen = () => {
     !burgerIsOpen ? setBurgerIsOpen(true) : setBurgerIsOpen(false);
@@ -36,9 +58,13 @@ function App() {
           <div className='flex sm:static relative'>
             <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} />
             <Routes>
-              <Route index element={<Dashboard transactions={transactions} />} />
+              <Route index element={<Dashboard transactions={transactions} setTimePeriodFilter={setTimePeriodFilter}
+                timePeriodFilter={timePeriodFilter}
+                setCategoryFilter={setCategoryFilter}
+                setTransactionTypeFilter={setTransactionTypeFilter}
+                filters={filters} />} />
               <Route path="transactions" element={<Transactions
-                setTransactions={setTransactions}
+                setTransactions={setTransactions} loadTransactions={loadTransactions}
               />} />
               <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
             </Routes>

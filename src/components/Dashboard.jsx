@@ -2,25 +2,23 @@ import { Fragment, useState } from "react";
 
 import { RecentTransactions } from "./Dashboard/RecentTransactions";
 import { FilterMenu } from "./Dashboard/FilterMenu";
-import dayjs from "dayjs";
-import { sampleTimePeriod } from "../data/sampleTimePeriod";
 import SmallBoxes from "./Dashboard/SmallBoxes";
 
 
-export function Dashboard({ transactions }) {
+export function Dashboard({ transactions, setTimePeriodFilter, setCategoryFilter, setTransactionTypeFilter, timePeriodFilter, filters }) {
 
-  const MONTH = dayjs().month();
+  // const MONTH = dayjs().month();
 
-  const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
-  const [categoryFilter, setCategoryFilter] = useState(0);
-  const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
+  // const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
+  // const [categoryFilter, setCategoryFilter] = useState(0);
+  // const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
   const [topCategory, setTopCategory] = useState([])
 
-  const filters = {
-    time: timePeriodFilter,
-    category: categoryFilter,
-    type: transactionTypeFilter
-  };
+  // const filters = {
+  //   time: timePeriodFilter,
+  //   category: categoryFilter,
+  //   type: transactionTypeFilter
+  // };
 
   return (
     <Fragment>

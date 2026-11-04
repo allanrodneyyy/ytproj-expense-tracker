@@ -60,11 +60,6 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
     setTopCategory(TOP_CATEGORY ? TOP_CATEGORY.name : 'N/A');
   }
 
-
-
-
-
-
   return (
     <div className="grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 grid-cols-2 gap-5 text - xs md: text - sm">
       <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl " >

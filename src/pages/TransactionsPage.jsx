@@ -7,7 +7,7 @@ import { ToastContainer, toast, Flip } from 'react-toastify';
 import { Toast } from "../utils/Toast";
 import axios from "axios";
 
-export function Transactions({ setTransactions }) {
+export function Transactions({ setTransactions, loadTransactions }) {
 
   const [numberOnly, setNumberOnly] = useState(0);
   // const [dropDownData, setDropdownData] = useState([]);
@@ -20,11 +20,11 @@ export function Transactions({ setTransactions }) {
     try {
       const { data } = await axios.post('/api/transactions', newTransaction);
       setTransactions(prev => {
-        if (prev)
-          return [...prev, data]
-        else
-          return [data];
-      });
+        if (!prev)
+          return data
+        return { ...prev, data }
+      })
+      loadTransactions();
       toast.success('Task added successfully.');
     } catch (err) {
       throw new Error(err);
