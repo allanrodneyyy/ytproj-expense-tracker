@@ -5,6 +5,7 @@ import { income_dropdown_data } from "../data/income_dropdown_data";
 import { AddTransaction } from "../components/Transactions/AddTransaction";
 import { ToastContainer, toast, Flip } from 'react-toastify';
 import { Toast } from "../utils/Toast";
+import axios from "axios";
 
 export function Transactions({ setTransactions }) {
 
@@ -15,32 +16,40 @@ export function Transactions({ setTransactions }) {
   const [amountIsInvalid, setAmountIsInvalid] = useState(false);
   const toast = new Toast();
 
+  const submitTransaction = async (newTransaction) => {
+    try {
+      const { data } = await axios.post('/api/transactions', newTransaction);
+      setTransactions(prev => {
+        if (prev)
+          return [...prev, data]
+        else
+          return [data];
+      });
+      toast.success('Task added successfully.');
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
+
 
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
 
     const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
+    const newTransaction = Object.fromEntries(formData);
 
-    if (!data.date) {
+    if (!newTransaction.date) {
       setDateIsInvalid(true);
       return
     }
 
-    if (Number(data.amount) <= 0 || typeof (data.amount) === 'String') {
+    if (Number(newTransaction.amount) <= 0 || typeof (newTransaction.amount) === 'String') {
       setAmountIsInvalid(true)
+      return
     }
 
-    setTransactions(prev => {
-      if (prev)
-        return [...prev, data]
-      else
-        return [data];
-    });
-
-    toast.success('Task added successfully.');
-
+    submitTransaction(newTransaction);
   }
 
   return (

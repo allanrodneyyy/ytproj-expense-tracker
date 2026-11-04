@@ -1,25 +1,33 @@
 export const transactionValidationSchema = {
-  title: {
-    isString: {
-      errorMessage: "Title should be string!"
-    },
-    notEmpty: {
-      errorMessage: "Title cannot be empty"
-    },
-    isLength: {
-      options: {
-        min: 1,
-        max: 32
-      },
-      errorMessage: "Title length should be 1 to 32"
-    }
-  },
   date: {
     isDate: {
       options: {
-        format: 'DD/MM/YYYY'
+        format: 'YYYY-MM-DD'
       },
-      errorMessage: "Please enter a valid date"
+      errorMessage: "Invalid date format"
     }
+  },
+  amount: {
+    notEmpty: {
+      errorMessage: "Invalid amount"
+    },
+    isFloat: {
+      options: {
+        min: 0,
+        max: 9999999
+      },
+      errorMessage: "Amount should be 0 to 999999"
+    }
+  },
+  description: {
+    isString: true,
+    notEmpty: true
+  },
+  type: {
+    isString: true
+  },
+  category: {
+    isString: true
   }
+
 }
