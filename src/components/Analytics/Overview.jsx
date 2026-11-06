@@ -1,3 +1,4 @@
+import axios from 'axios';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -27,7 +28,7 @@ function Overview({ transactions }) {
   const [income, setIncome] = useState({})
   const [expense, setExpense] = useState({})
   const [incomeDaily, setIncomeDaily] = useState([]);
-  let holder = []
+  let holder = [];
 
 
   const handleOverview = (e) => {
@@ -45,29 +46,33 @@ function Overview({ transactions }) {
   }, [viewId, transactions]);
 
 
-  function handleMonthlyView() {
-    const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
-    const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
+  const handleMonthlyView = async () => {
+    const response = await axios.get('/api/analytics/monthly');
+    // console.log(response.data);
 
-    setIncome(transactions.reduce((acc, curr) => {
-      if (!acc.income)
-        acc.income = 0;
 
-      if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 1)
-        acc.income += Number(curr.amount)
+    // const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
+    // const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
 
-      return acc;
-    }, {}))
+    // setIncome(transactions.reduce((acc, curr) => {
+    //   if (!acc.income)
+    //     acc.income = 0;
 
-    setExpense(transactions.reduce((acc, curr) => {
-      if (!acc.expense)
-        acc.expense = 0;
+    //   if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 1)
+    //     acc.income += Number(curr.amount)
 
-      if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 2)
-        acc.expense += Number(curr.amount)
+    //   return acc;
+    // }, {}))
 
-      return acc;
-    }, {}))
+    // setExpense(transactions.reduce((acc, curr) => {
+    //   if (!acc.expense)
+    //     acc.expense = 0;
+
+    //   if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 2)
+    //     acc.expense += Number(curr.amount)
+
+    //   return acc;
+    // }, {}))
   }
 
 
