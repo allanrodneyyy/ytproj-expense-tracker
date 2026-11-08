@@ -47,32 +47,14 @@ function Overview({ transactions }) {
 
 
   const handleMonthlyView = async () => {
-    const response = await axios.get('/api/analytics/monthly');
-    // console.log(response.data);
-
-
-    // const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
-    // const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
-
-    // setIncome(transactions.reduce((acc, curr) => {
-    //   if (!acc.income)
-    //     acc.income = 0;
-
-    //   if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 1)
-    //     acc.income += Number(curr.amount)
-
-    //   return acc;
-    // }, {}))
-
-    // setExpense(transactions.reduce((acc, curr) => {
-    //   if (!acc.expense)
-    //     acc.expense = 0;
-
-    //   if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 2)
-    //     acc.expense += Number(curr.amount)
-
-    //   return acc;
-    // }, {}))
+    try {
+      const response = await axios.get('/api/analytics/monthly');
+      const { income, expense } = response.data;
+      setIncome(income);
+      setExpense(expense);
+    } catch (err) {
+      throw new Error('Invalid Request');
+    }
   }
 
 
@@ -131,16 +113,17 @@ function Overview({ transactions }) {
     datasets: [
       {
         label: 'Income',
-        data: viewId === 'monthly' ? Object.values(income) : Object.values(incomeDaily).map((data) => data.income),
+        data: viewId === 'monthly' ? [income] : Object.values(incomeDaily).map((data) => data.income),
         backgroundColor: 'rgba(0,187,119)',
       },
       {
         label: 'Expense',
-        data: viewId === 'monthly' ? Object.values(expense) : Object.values(incomeDaily).map((data) => data.expense),
+        data: viewId === 'monthly' ? [expense] : Object.values(incomeDaily).map((data) => data.expense),
         backgroundColor: 'rgba(205,28,24)',
       }
     ],
   };
+
 
 
 
