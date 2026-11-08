@@ -28,22 +28,28 @@ function App() {
 
 
   const loadTransactions = async () => {
-    const response = await axios.get('/api/transactions', {
-      params: {
-        start: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
-        end: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
-        category: categoryFilter,
-        type: transactionTypeFilter
-      }
-    });
-    setTransactions(response.data);
-    console.log(response.data);
-    setLoading(false);
+    try {
+      const response = await axios.get('/api/transactions', {
+        params: {
+          start: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
+          end: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
+          category: categoryFilter,
+          type: transactionTypeFilter
+        }
+      });
+      if (response.statusText === 'OK')
+        setLoading(false);
+
+      setTransactions(response.data);
+    } catch (err) {
+      throw new Error('Invalid dashboard request');
+    }
+
   }
 
   useEffect(() => {
     loadTransactions();
-  }, [])
+  }, [transactionTypeFilter, categoryFilter, timePeriodFilter])
 
   const handleOpen = () => {
     !burgerIsOpen ? setBurgerIsOpen(true) : setBurgerIsOpen(false);
@@ -52,25 +58,22 @@ function App() {
 
   return (
     <>
-      {loading ? <p>Transactions loading</p> :
-        <>
-          <Nav handleOpen={handleOpen} />
-          <div className='flex sm:static relative'>
-            <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} />
-            <Routes>
-              <Route index element={<Dashboard transactions={transactions} setTimePeriodFilter={setTimePeriodFilter}
-                timePeriodFilter={timePeriodFilter}
-                setCategoryFilter={setCategoryFilter}
-                setTransactionTypeFilter={setTransactionTypeFilter}
-                filters={filters} />} />
-              <Route path="transactions" element={<Transactions
-                setTransactions={setTransactions} loadTransactions={loadTransactions}
-              />} />
-              <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
-            </Routes>
-          </div>
-        </>
-      }
+      <Nav handleOpen={handleOpen} />
+      <div className='flex sm:static relative'>
+        <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} />
+        <Routes>
+          <Route index element={<Dashboard transactions={transactions} setTimePeriodFilter={setTimePeriodFilter}
+            timePeriodFilter={timePeriodFilter}
+            setCategoryFilter={setCategoryFilter}
+            setTransactionTypeFilter={setTransactionTypeFilter}
+            filters={filters}
+            loading={loading} setLoading={setLoading} />} />
+          <Route path="transactions" element={<Transactions
+            setTransactions={setTransactions} loadTransactions={loadTransactions}
+          />} />
+          <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
+        </Routes>
+      </div>
     </>
 
   )

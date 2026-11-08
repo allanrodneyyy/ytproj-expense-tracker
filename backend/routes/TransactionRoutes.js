@@ -11,21 +11,21 @@ router.get('/', (req, res) => {
   // console.log(err);
   const { start, end, type, category } = req.query;
 
-  // const FILTER_TRANSACTION = transactions && (
-  //   transactions.filter((tran) => {
-  //     //This is when the category is all categories but with type and date.
-  //     if (Number(category) === 0)
-  //       return (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
+  const FILTER_TRANSACTION = transactions && (
+    transactions.filter((tran) => {
+      //This is when the category is all categories but with type and date.
+      if (Number(category) === 0)
+        return (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
 
-  //     //For filtering type
-  //     const TYPE_FILTER = (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
-  //     //For filtering category
-  //     const CATEGORY_FILTER = (start < tran.date && end > tran.date) && (Number(tran.category) === Number(category));
+      //For filtering type
+      const TYPE_FILTER = (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
+      //For filtering category
+      const CATEGORY_FILTER = (start < tran.date && end > tran.date) && (Number(tran.category) === Number(category));
 
-  //     return TYPE_FILTER && CATEGORY_FILTER
-  //   })
-  // );
-  res.json(transactions);
+      return TYPE_FILTER && CATEGORY_FILTER
+    })
+  );
+  res.json(FILTER_TRANSACTION);
 });
 
 router.post('/', checkSchema(transactionValidationSchema), (req, res) => {

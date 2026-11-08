@@ -25,10 +25,6 @@ export function RecentTransactions({ transactions, filters }) {
   //     return TYPE_FILTER && CATEGORY_FILTER
   //   })
   // );
-
-  const FILTER_TRANSACTION = []
-
-
   return (
     <div className="overflow-x-auto">
       <table className="sm:w-full">
@@ -54,8 +50,8 @@ export function RecentTransactions({ transactions, filters }) {
 
         <tbody className="border border-gray-300">
 
-          {FILTER_TRANSACTION?.length > 0 ?
-            FILTER_TRANSACTION.map((transaction) => {
+          {transactions?.length > 0 ?
+            transactions.map((transaction) => {
 
               const transaction_type_text = transaction_type.find(tran => tran.id === Number(transaction.type));
 
