@@ -8,7 +8,6 @@ export let transactions = [];
 
 //Default router for transactions and with transaction filter.
 router.get('/', (req, res) => {
-  // console.log(err);
   const { start, end, type, category } = req.query;
 
   const FILTER_TRANSACTION = transactions && (
@@ -40,7 +39,6 @@ router.post('/', checkSchema(transactionValidationSchema), (req, res) => {
   }
 
   transactions.push(newTransaction);
-  console.log(transactions);
   return res.status(201).json(newTransaction);
 
 })

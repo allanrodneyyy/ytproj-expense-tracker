@@ -49,6 +49,7 @@ function App() {
 
   useEffect(() => {
     loadTransactions();
+    console.log('First render');
   }, [transactionTypeFilter, categoryFilter, timePeriodFilter])
 
   const handleOpen = () => {

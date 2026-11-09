@@ -9,7 +9,7 @@ import axios from "axios";
 
 export function Transactions({ setTransactions, loadTransactions }) {
 
-  const [numberOnly, setNumberOnly] = useState(0);
+  const [submitButton, setSubmitButton] = useState(false);
   // const [dropDownData, setDropdownData] = useState([]);
   const [typeId, setTypeId] = useState(1);
   const [dateIsInvalid, setDateIsInvalid] = useState(false);
@@ -18,19 +18,19 @@ export function Transactions({ setTransactions, loadTransactions }) {
 
   const submitTransaction = async (newTransaction) => {
     try {
-      const { data } = await axios.post('/api/transactions', newTransaction);
-      setTransactions(prev => {
-        if (!prev)
-          return data
-        return { ...prev, data }
-      })
-      loadTransactions();
-      toast.success('Task added successfully.');
+      const response = await axios.post('/api/transactions', newTransaction);
+
+      if (response.statusText === 'Created') {
+        setTimeout(() => {
+          setSubmitButton(false);
+          toast.success('Task added successfully.');
+          loadTransactions();
+        }, 1000)
+      }
     } catch (err) {
       throw new Error(err);
     }
   }
-
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -48,7 +48,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
       setAmountIsInvalid(true)
       return
     }
-
+    setSubmitButton(true);
     submitTransaction(newTransaction);
   }
 
@@ -124,7 +124,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
             </div>
 
             <div>
-              <button type="submit" className="flex items-center justify-center gap-2 text-xs sm:text-sm p-2 font-semibold border border-gray-400 bg-black text-white w-full rounded-lg">
+              <button type="submit" className={`flex items-center justify-center gap-2 text-xs sm:text-sm p-2 font-semibold border border-gray-400 w-full rounded-lg ${submitButton ? 'bg-white text-black' : 'bg-black text-white'}`} disabled={submitButton}>
                 <IoMdCheckmarkCircleOutline size={22} />
                 Save Transaction
               </button>
