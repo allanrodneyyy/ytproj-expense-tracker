@@ -19,6 +19,8 @@ function App() {
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
+
+  //This to be removeed
   const filters = {
     FILTER_START_DATE: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
     FILTER_END_DATE: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
@@ -29,7 +31,7 @@ function App() {
 
   const loadTransactions = async () => {
     try {
-      const response = await axios.get('/api/transactions', {
+      const response = await axios.get('/api/transactions/recent_transaction', {
         params: {
           start: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
           end: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
@@ -49,7 +51,6 @@ function App() {
 
   useEffect(() => {
     loadTransactions();
-    console.log('First render');
   }, [transactionTypeFilter, categoryFilter, timePeriodFilter])
 
   const handleOpen = () => {

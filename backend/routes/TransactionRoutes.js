@@ -7,7 +7,7 @@ const router = Router();
 export let transactions = [];
 
 //Default router for transactions and with transaction filter.
-router.get('/', (req, res) => {
+router.get('/recent_transaction', (req, res) => {
   const { start, end, type, category } = req.query;
 
   const FILTER_TRANSACTION = transactions && (
@@ -41,6 +41,10 @@ router.post('/', checkSchema(transactionValidationSchema), (req, res) => {
   transactions.push(newTransaction);
   return res.status(201).json(newTransaction);
 
+})
+
+router.get('/small_boxes', (req, res) => {
+  res.status(200).json(transactions);
 })
 
 export default router;

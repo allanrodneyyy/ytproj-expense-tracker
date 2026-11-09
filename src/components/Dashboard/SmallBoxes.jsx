@@ -4,6 +4,7 @@ import { TbCategory } from "react-icons/tb";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "../../data/categories";
+import axios from "axios";
 
 function SmallBoxes({ transactions, topCategory, setTopCategory }) {
 
@@ -13,11 +14,30 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
     totalBalance: 0
   });
 
+  let tempTransaction = []
 
   useEffect(() => {
+    loadTempTransactions();
+  }, [transactions]);
+
+  const loadTempTransactions = async () => {
+    try {
+      const response = await axios.get('/api/transactions/small_boxes');
+      if (response.statusText === 'OK') {
+        tempTransaction = response.data;
+        calculateTotals(tempTransaction);
+        findTopCategory(tempTransaction);
+      }
+    } catch (err) {
+      throw new Error('Invalid small_boxes request');
+    }
+  }
+
+
+  function calculateTotals(tempTransaction) {
     let incomeHolder = 0;
     let expenseHolder = 0;
-    transactions.forEach((transaction) => {
+    tempTransaction.forEach((transaction) => {
       if (Number(transaction.type) === 1)
         incomeHolder += Number(transaction.amount)
       else
@@ -31,13 +51,10 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
       totalBalance: incomeHolder - expenseHolder
 
     })
-    findTopCategory();
+  }
 
-  }, [transactions]);
-
-
-  function findTopCategory() {
-    const results = transactions.reduce((acc, curr) => {
+  function findTopCategory(tempTransaction) {
+    const results = tempTransaction.reduce((acc, curr) => {
       const category = curr.category;
       const existing = acc.find((data) => Number(data.id) === Number(category));
       if (existing)

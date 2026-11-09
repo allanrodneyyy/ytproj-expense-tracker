@@ -19,7 +19,6 @@ export function Transactions({ setTransactions, loadTransactions }) {
   const submitTransaction = async (newTransaction) => {
     try {
       const response = await axios.post('/api/transactions', newTransaction);
-
       if (response.statusText === 'Created') {
         setTimeout(() => {
           setSubmitButton(false);
