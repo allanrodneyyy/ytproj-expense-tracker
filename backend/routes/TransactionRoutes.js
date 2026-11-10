@@ -31,6 +31,7 @@ router.get('/recent_transaction', (req, res) => {
   res.json(FILTER_TRANSACTION);
 });
 
+
 router.post('/', checkSchema(transactionValidationSchema), (req, res) => {
   const validatorResult = validationResult(req);
   if (!validatorResult.isEmpty())

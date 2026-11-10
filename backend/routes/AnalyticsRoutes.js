@@ -1,10 +1,13 @@
 import express from 'express';
 import { transactions } from './TransactionRoutes.js';
+import { categories } from '../data/categories.js';
 import dayjs from 'dayjs';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
+
+//Route for overview
+router.get('/daily', (req, res) => {
   const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
   const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
 
@@ -57,17 +60,18 @@ router.get('/monthly', (req, res) => {
   }
 
   res.status(200).json(monthlyIncomeAndExpense);
-
-  // const expense = transactions.reduce((acc, curr) => {
-  //   if (!acc.expense)
-  //     acc.expense = 0;
-
-
-
-  //   return acc;
-  // }, {})
-
-  // res.status(200).json(income, expense);
 })
+
+//End of Overview Route
+
+//Start of Categories Route
+router.get('/categories', (req, res) => {
+  const labels =
+    transactions
+      .filter(transaction => Number(transaction.type) === 2)
+      .map(tran => categories.find((category) => Number(category.id) === Number(tran.category)))
+      .map(sample => sample.name);
+  res.status(200).json(expense);
+});
 
 export default router;

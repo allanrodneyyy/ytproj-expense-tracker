@@ -1,0 +1,31 @@
+export const categories = [{
+  id: 1,
+  name: 'Food'
+}, {
+  id: 2,
+  name: 'Salary'
+}, {
+  id: 3,
+  name: 'Transport'
+}, {
+  id: 4,
+  name: 'Shopping'
+}, {
+  id: 5,
+  name: 'Bills'
+}, {
+  id: 6,
+  name: 'Rent'
+}, {
+  id: 7,
+  name: 'Freelance'
+}, {
+  id: 8,
+  name: 'Entertainment'
+}, {
+  id: 9,
+  name: 'Investment'
+}, {
+  id: 10,
+  name: 'Healthcare'
+}]

@@ -1,5 +1,45 @@
-export function Categories() {
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+} from 'chart.js'
+import { useEffect } from 'react'
+import { Pie } from 'react-chartjs-2'
 
+ChartJS.register(
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+)
+
+export function Categories({ transactions }) {
+
+
+  const labels = ['Salary']
+
+  const data = {
+    labels,
+    datasets: [{
+      label: 'Total',
+      data: [10, 20]
+    }]
+  }
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom'
+      },
+    },
+    layout: {
+      padding: 30
+    }
+  };
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -9,7 +49,7 @@ export function Categories() {
           <p className=" text-gray-500">Breakdown by category</p>
         </div>
         <div className="border h-75">
-
+          <Pie options={options} data={data} />
         </div>
       </section>
 
