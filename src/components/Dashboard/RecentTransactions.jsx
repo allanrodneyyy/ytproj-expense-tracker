@@ -8,23 +8,6 @@ import { Paginate_Recent } from "./Recent Transactions/Paginate_Recent";
 
 export function RecentTransactions({ transactions, filters }) {
 
-  // const FILTER_START_DATE = dayjs().month(Number(filters.time)).startOf('month').format('YYYY-MM-DD');
-  // const FILTER_END_DATE = dayjs().month(Number(filters.time)).endOf('month').format('YYYY-MM-DD');
-
-  // const FILTER_TRANSACTION = transactions && (
-  //   transactions.filter((tran) => {
-  //     //This is when the category is all categories but with type and date.
-  //     if (Number(filters.category) === 0)
-  //       return (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.type) === Number(filters.type));
-
-  //     //For filtering type
-  //     const TYPE_FILTER = (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.type) === Number(filters.type));
-  //     //For filtering category
-  //     const CATEGORY_FILTER = (FILTER_START_DATE < tran.date && FILTER_END_DATE > tran.date) && (Number(tran.category) === Number(filters.category));
-
-  //     return TYPE_FILTER && CATEGORY_FILTER
-  //   })
-  // );
   return (
     <div className="overflow-x-auto">
       <table className="sm:w-full">

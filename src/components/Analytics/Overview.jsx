@@ -59,8 +59,9 @@ function Overview({ transactions }) {
 
 
   function handleDailyView() {
-    const FILTER_END_DATE = dayjs().date();
-    for (let index = 1; index < Number(FILTER_END_DATE); index++) {
+    const DATE_NOW = dayjs().format('YYYY-MM-DD');
+    const FILTER_END_DATE = dayjs(DATE_NOW).daysInMonth();
+    for (let index = 0; index < Number(FILTER_END_DATE); index++) {
       let incomeHolder = 0;
       let expenseHolder = 0;
       const FILTER_START_DATE = dayjs().date(index).add(1, 'day').format('YYYY-MM-DD');
