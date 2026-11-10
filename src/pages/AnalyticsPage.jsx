@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Overview from "../components/Analytics/Overview";
+import { Categories } from "../components/Analytics/Categories";
 
 function AnalyticsPage({ transactions }) {
 
@@ -44,6 +45,7 @@ function AnalyticsPage({ transactions }) {
           </header>
         </div>
         {selectedNav === 0 && (<Overview transactions={transactions} />)}
+        {selectedNav === 1 && (<Categories transactions={transactions} />)}
 
         {/* <div className="relative min-h-screen space-y-2.5"> */}
 
