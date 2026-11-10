@@ -66,6 +66,8 @@ function Overview({ transactions }) {
       const FILTER_START_DATE = dayjs().date(index).add(1, 'day').format('YYYY-MM-DD');
 
       //This is for calculation of amount in trnasactions array.
+      //Change this small_boxes get request because the transaction variable doesnt have all the 
+      //Transaction that are in the backend, this transaction come from recent_transaction route
       transactions.filter((data) => {
         if (data.date === FILTER_START_DATE && Number(data.type) === 1)
           incomeHolder += Number(data.amount);

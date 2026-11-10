@@ -22,7 +22,7 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
 
   const loadTempTransactions = async () => {
     try {
-      const response = await axios.get('/api/transactions/small_boxes');
+      const response = await axios.get('/api/transactions');
       if (response.statusText === 'OK') {
         tempTransaction = response.data;
         calculateTotals(tempTransaction);
