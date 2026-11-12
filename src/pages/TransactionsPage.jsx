@@ -9,6 +9,10 @@ import axios from "axios";
 
 export function Transactions({ setTransactions, loadTransactions }) {
 
+  //There is bug here every time a users two consecutive transaction
+  //the category dropdown data resets to income data.
+
+
   const [submitButton, setSubmitButton] = useState(false);
   // const [dropDownData, setDropdownData] = useState([]);
   const [typeId, setTypeId] = useState(1);

@@ -66,12 +66,30 @@ router.get('/monthly', (req, res) => {
 
 //Start of Categories Route
 router.get('/categories', (req, res) => {
-  const labels =
-    transactions
-      .filter(transaction => Number(transaction.type) === 2)
-      .map(tran => categories.find((category) => Number(category.id) === Number(tran.category)))
-      .map(sample => sample.name);
-  res.status(200).json(expense);
+  const expensesCategories = [];
+  transactions
+    .filter(transaction => Number(transaction.type) === 2)
+    .map((transaction) => {
+      const result = categories.find((cat) => Number(transaction.category) === Number(cat.id))
+
+      if (result) {
+        const ifExist =
+          expensesCategories.find((data, index) => Number(data.id) === Number(result.id));
+
+        if (ifExist)
+          ifExist.amount += Number(transaction.amount)
+        else
+          expensesCategories.push(
+            {
+              id: result.id,
+              name: result.name,
+              amount: Number(transaction.amount)
+            })
+
+      }
+    })
+  res.status(200).json(expensesCategories);
+
 });
 
 export default router;

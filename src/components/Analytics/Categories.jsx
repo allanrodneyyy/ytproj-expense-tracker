@@ -1,30 +1,41 @@
+import axios from 'axios'
 import {
   Chart as ChartJS,
   ArcElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  Colors
 } from 'chart.js'
-import { useEffect } from 'react'
-import { Pie } from 'react-chartjs-2'
+import { useEffect, useState } from 'react'
+import { Chart, Pie } from 'react-chartjs-2'
 
 ChartJS.register(
   ArcElement,
   Title,
   Tooltip,
+  Colors,
   Legend
 )
-
 export function Categories({ transactions }) {
 
+  const [categories, setCategories] = useState([]);
 
-  const labels = ['Salary']
+  const fetchCategories = async () => {
+    const response = await axios.get('/api/analytics/categories');
+    setCategories(response.data);
+  }
+
+  useEffect(() => {
+    fetchCategories();
+  }, [transactions])
+
+  const labels = categories.map((category) => category.name)
 
   const data = {
     labels,
     datasets: [{
-      label: 'Total',
-      data: [10, 20]
+      data: categories.map(category => category.amount)
     }]
   }
 
@@ -35,6 +46,9 @@ export function Categories({ transactions }) {
       legend: {
         position: 'bottom'
       },
+      colors: {
+        forceOverride: true
+      }
     },
     layout: {
       padding: 30
@@ -48,7 +62,7 @@ export function Categories({ transactions }) {
           <p className="font-semibold">Expense Distribution</p>
           <p className=" text-gray-500">Breakdown by category</p>
         </div>
-        <div className="border h-75">
+        <div className="h-75">
           <Pie options={options} data={data} />
         </div>
       </section>
