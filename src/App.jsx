@@ -19,16 +19,6 @@ function App() {
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
-
-  //This to be removeed
-  const filters = {
-    FILTER_START_DATE: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
-    FILTER_END_DATE: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
-    category: categoryFilter,
-    type: transactionTypeFilter
-  };
-
-
   const loadTransactions = async () => {
     try {
       const response = await axios.get('/api/transactions/recent_transaction', {
@@ -68,7 +58,6 @@ function App() {
             timePeriodFilter={timePeriodFilter}
             setCategoryFilter={setCategoryFilter}
             setTransactionTypeFilter={setTransactionTypeFilter}
-            filters={filters}
             loading={loading} setLoading={setLoading} />} />
           <Route path="transactions" element={<Transactions
             setTransactions={setTransactions} loadTransactions={loadTransactions}

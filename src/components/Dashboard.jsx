@@ -5,7 +5,7 @@ import { FilterMenu } from "./Dashboard/FilterMenu";
 import SmallBoxes from "./Dashboard/SmallBoxes";
 
 
-export function Dashboard({ transactions, setTimePeriodFilter, setCategoryFilter, setTransactionTypeFilter, timePeriodFilter, filters, setLoading, loading }) {
+export function Dashboard({ transactions, setTimePeriodFilter, setCategoryFilter, setTransactionTypeFilter, timePeriodFilter, setLoading, loading }) {
   const [topCategory, setTopCategory] = useState([])
 
   return (
@@ -37,7 +37,7 @@ export function Dashboard({ transactions, setTimePeriodFilter, setCategoryFilter
               <p className="text-gray-500">Your latest financial activities</p>
             </div>
           </div>
-          {loading ? <p>Picking up data </p> : <RecentTransactions transactions={transactions} filters={filters} />}
+          {loading ? <p>Picking up data </p> : <RecentTransactions transactions={transactions} />}
 
         </div>
       </section>

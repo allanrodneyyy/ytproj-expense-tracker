@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import { Paginate_Recent } from "./Recent Transactions/Paginate_Recent";
 
 
-export function RecentTransactions({ transactions, filters }) {
+export function RecentTransactions({ transactions }) {
 
   return (
     <div className="overflow-x-auto">
