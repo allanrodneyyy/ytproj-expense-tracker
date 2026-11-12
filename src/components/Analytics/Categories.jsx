@@ -62,9 +62,13 @@ export function Categories({ transactions }) {
           <p className="font-semibold">Expense Distribution</p>
           <p className=" text-gray-500">Breakdown by category</p>
         </div>
-        <div className="h-75">
-          <Pie options={options} data={data} />
-        </div>
+        {categories.length > 0 ?
+          <div className="h-75">
+            <Pie options={options} data={data} />
+          </div>
+          :
+          <p>No expense recorded</p>
+        }
       </section>
 
       <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
