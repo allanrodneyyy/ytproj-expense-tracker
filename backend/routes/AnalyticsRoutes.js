@@ -5,33 +5,9 @@ import dayjs from 'dayjs';
 
 const router = express.Router();
 
-
 //Route for overview
 router.get('/daily', (req, res) => {
-  const FILTER_START_DATE = dayjs().startOf('month').format('YYYY-MM-DD');
-  const FILTER_END_DATE = dayjs().endOf('month').format('YYYY-MM-DD');
-
-  const income = transactions.reduce((acc, curr) => {
-    if (!acc.income)
-      acc.income = 0;
-
-    if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 1)
-      acc.income += Number(curr.amount)
-
-    return acc;
-  }, {})
-
-  const expense = transactions.reduce((acc, curr) => {
-    if (!acc.expense)
-      acc.expense = 0;
-
-    if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date) && Number(curr.type) === 2)
-      acc.expense += Number(curr.amount)
-
-    return acc;
-  }, {})
-
-  res.json(transactions);
+  res.status(200).json(transactions);
 })
 
 router.get('/monthly', (req, res) => {
@@ -74,7 +50,7 @@ router.get('/categories', (req, res) => {
 
       if (result) {
         const ifExist =
-          expensesCategories.find((data, index) => Number(data.id) === Number(result.id));
+          expensesCategories.find((data) => Number(data.id) === Number(result.id));
 
         if (ifExist)
           ifExist.amount += Number(transaction.amount)
@@ -89,7 +65,6 @@ router.get('/categories', (req, res) => {
       }
     })
   res.status(200).json(expensesCategories);
-
 });
 
 export default router;

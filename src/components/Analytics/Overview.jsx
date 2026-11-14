@@ -25,8 +25,8 @@ ChartJS.register(
 
 function Overview({ transactions }) {
   const [viewId, setViewId] = useState('daily');
-  const [income, setIncome] = useState({})
-  const [expense, setExpense] = useState({})
+  const [income, setIncome] = useState([])
+  const [expense, setExpense] = useState([])
   const [incomeDaily, setIncomeDaily] = useState([]);
   let holder = [];
 
@@ -41,8 +41,6 @@ function Overview({ transactions }) {
 
     if (viewId === 'daily')
       handleDailyView();
-
-
   }, [viewId, transactions]);
 
 
@@ -58,7 +56,18 @@ function Overview({ transactions }) {
   }
 
 
-  function handleDailyView() {
+  const handleDailyView = async () => {
+    try {
+      const response = await axios.get('/api/analytics/daily');
+      if (response.statusText === 'OK')
+        displayDailyReport(response.data);
+    } catch {
+      throw new Error('Invalid daily overview request');
+    }
+  }
+
+  function displayDailyReport(datas) {
+    let holder = [];
     const DATE_NOW = dayjs().format('YYYY-MM-DD');
     const FILTER_END_DATE = dayjs(DATE_NOW).daysInMonth();
     for (let index = 0; index < Number(FILTER_END_DATE); index++) {
@@ -66,10 +75,7 @@ function Overview({ transactions }) {
       let expenseHolder = 0;
       const FILTER_START_DATE = dayjs().date(index).add(1, 'day').format('YYYY-MM-DD');
 
-      //This is for calculation of amount in trnasactions array.
-      //Change this small_boxes get request because the transaction variable doesnt have all the 
-      //Transaction that are in the backend, this transaction come from recent_transaction route
-      transactions.filter((data) => {
+      datas.filter((data) => {
         if (data.date === FILTER_START_DATE && Number(data.type) === 1)
           incomeHolder += Number(data.amount);
         else if (data.date === FILTER_START_DATE && Number(data.type) === 2)
@@ -90,8 +96,8 @@ function Overview({ transactions }) {
         else
           finder.expense = Number(expenseHolder)
       }
-
     }
+
     setIncomeDaily(holder);
   }
 
