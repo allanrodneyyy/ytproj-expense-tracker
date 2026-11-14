@@ -23,7 +23,8 @@ export const nav = [{
 }, {
   id: 4,
   name: 'Budget & Goals',
-  icon: <FiTarget size={20} />
+  icon: <FiTarget size={20} />,
+  link: '/budget'
 }, {
   id: 5,
   name: 'Settings',

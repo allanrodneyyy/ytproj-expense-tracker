@@ -8,6 +8,7 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import { Nav } from './components/Nav';
 import { Aside } from './components/Aside';
 import axios from 'axios';
+import BudgetAndGoals from './pages/BudgetAndGoals';
 
 function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
@@ -63,6 +64,7 @@ function App() {
             setTransactions={setTransactions} loadTransactions={loadTransactions}
           />} />
           <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
+          <Route path="budget" element={<BudgetAndGoals />} />
         </Routes>
       </div>
     </>
