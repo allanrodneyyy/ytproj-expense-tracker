@@ -12,7 +12,6 @@ export function Transactions({ setTransactions, loadTransactions }) {
   //There is bug here every time a users two consecutive transaction
   //the category dropdown data resets to income data.
 
-
   const [submitButton, setSubmitButton] = useState(false);
   // const [dropDownData, setDropdownData] = useState([]);
   const [typeId, setTypeId] = useState(1);
@@ -84,7 +83,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
 
               <div className="flex flex-col gap-1">
                 <label className="text-sm font-semibold" htmlFor="type">Type</label>
-                <select className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="type" id="type" onChange={(e) => setTypeId(e.target.value)}>
+                <select className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="type" id="type" onChange={(e) => setTypeId(e.target.value)} value={typeId}>
                   <option value='1'>Income</option>
                   <option value='2'>Expense</option>
                 </select>
@@ -92,7 +91,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
 
               <div className="flex flex-col gap-1">
                 <label className="text-sm font-semibold" htmlFor="category">Category</label>
-                <select className="flex justify-between items-center px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="category" id="category" onChange={(e) => setTypeId(e.target.value)} >
+                <select className="flex justify-between items-center px-2 py-1 border border-gray-300 rounded-lg bg-gray-100" name="category" id="category" >
                   {
                     typeId == 1 ?
                       income_dropdown_data.map((data) => (
