@@ -1,6 +1,4 @@
 function BudgetAndGoals() {
-
-
   return (
     <section className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50 min-h-screen">
       <div className="  flex flex-col gap-y-5 w-full ">

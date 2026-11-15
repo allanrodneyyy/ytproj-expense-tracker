@@ -1,7 +1,7 @@
 import { Dashboard } from './components/Dashboard';
 import { Transactions } from './pages/TransactionsPage';
 import { Routes, Route } from 'react-router'
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import dayjs from "dayjs";
 import './App.css'
 import AnalyticsPage from './pages/AnalyticsPage';
@@ -14,11 +14,15 @@ function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
+  //Use for Aside component
+  const [navigationId, setNavigationId] = useState(JSON.parse(localStorage.getItem('navigationId')) || 0);
   //For filtering data
   const MONTH = dayjs().month();
   const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
+
+
 
   const loadTransactions = async () => {
     try {
@@ -53,13 +57,14 @@ function App() {
     <>
       <Nav handleOpen={handleOpen} />
       <div className='flex sm:static relative'>
-        <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} />
+        <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} setNavigationId={setNavigationId} navigationId={navigationId} />
         <Routes>
           <Route index element={<Dashboard transactions={transactions} setTimePeriodFilter={setTimePeriodFilter}
             timePeriodFilter={timePeriodFilter}
             setCategoryFilter={setCategoryFilter}
             setTransactionTypeFilter={setTransactionTypeFilter}
-            loading={loading} setLoading={setLoading} />} />
+            loading={loading} setLoading={setLoading} />}
+          />
           <Route path="transactions" element={<Transactions
             setTransactions={setTransactions} loadTransactions={loadTransactions}
           />} />
