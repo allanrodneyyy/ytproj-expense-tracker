@@ -14,8 +14,9 @@ router.get('/', (req, res) => {
 
 router.post('/save_budget', checkSchema(budgetSchema), (req, res) => {
   const validatorResult = validationResult(req);
+  console.log(validatorResult);
   if (!validatorResult.isEmpty())
-    return res.status(404).json({ message: validatorResult.array() })
+    return res.status(404).json({ message: '404 status' })
 
   const data = matchedData(req);
   monthlyBudget = data.budget;

@@ -1,16 +1,33 @@
 import axios from "axios";
 import { useRef, useState } from "react";
+import { check_amount } from "../../utils/check_amount";
 
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState(0);
+  const [isValidNumber, setIsValidNumber] = useState(true);
   const budgetRef = useRef(null);
 
 
+  //Need to make a validation for amount 
+  const handleOnChange = () => {
+
+
+  }
+
+
+  //Research on how to get the status code on response.
   const handleSaveBudget = async () => {
     const budgetElem = budgetRef.current.value;
 
-    const response = await axios.post('/api/goals', budgetElem);
-    console.log(response.data);
+    try {
+      const response = await axios.post('/api/goals/save_budget', { budget: budgetElem });
+
+      if (response.status === 201)
+        console.log(response.data);
+    } catch (err) {
+      console.log(err.message);
+    }
+
   }
 
   return (
@@ -22,10 +39,11 @@ function MonthlyBudget() {
 
       <div className="space-y-0.5">
         <label for="budget" className="text-sm font-semibold">Budget Amount</label>
-        <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm" type="number" name="" id="budget"
+        <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm" type="number" name="" id="budget" min={0} max={99999}
           ref={budgetRef}
-          value={monthlyBudget}
+          onChange={handleOnChange}
         />
+        {!isValidNumber && <p className="text-xs text-red-500">Please enter whole number</p>}
       </div>
 
       <div className="space-y-1 flex flex-col">
