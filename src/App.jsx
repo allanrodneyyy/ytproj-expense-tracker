@@ -22,8 +22,6 @@ function App() {
   const [categoryFilter, setCategoryFilter] = useState(0);
   const [transactionTypeFilter, setTransactionTypeFilter] = useState(1);
 
-
-
   const loadTransactions = async () => {
     try {
       const response = await axios.get('/api/transactions/recent_transaction', {

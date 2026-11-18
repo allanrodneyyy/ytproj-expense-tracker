@@ -1,6 +1,5 @@
 export function check_amount(amount) {
-  const regex = /^[1-9]+(\.[1-9]*)?$/;
-  const isValidNumber = regex.test(amount);
+  const numberValue = amount.replace(/[^0-9]/g, '');
 
-  return isValidNumber
+  return numberValue
 }
