@@ -1,21 +1,39 @@
 import axios from "axios";
-import { useRef, useState } from "react";
+import { Children, useRef, useState } from "react";
 import { check_amount } from "../../utils/check_amount";
+import { ErrorHandler } from "../Error/ErrorHandler";
+import { Toast } from "../../utils/Toast";
+import { Flip, ToastContainer } from "react-toastify";
 
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState(0);
   const [isValidNumber, setIsValidNumber] = useState(true);
+  const [isServerError, setIsServerError] = useState(false);
+  const [serverMessage, setServerMessage] = useState('');
+  const toast = new Toast();
 
 
   //Simple validation for amount
   const handleOnChange = (e) => {
     const numberValue = check_amount(e.target.value);
     setMonthlyBudget(numberValue);
+    setIsValidNumber(true);
   }
 
 
   //Research on how to get the status code on response.
   const handleSaveBudget = async () => {
+    if (monthlyBudget === '' || Number(monthlyBudget) === 0)
+      return setIsValidNumber(false);
+
+    try {
+      const response = await axios.post('/api/goals/save_budget', { budget: monthlyBudget });
+    } catch (err) {
+      setIsServerError(true);
+      setServerMessage(err.message);
+    }
+
+
 
     // try {
     //   const response = await axios.post('/api/goals/save_budget', { budget: budgetElem });
@@ -29,6 +47,7 @@ function MonthlyBudget() {
   }
 
   return (
+
     <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
       <div>
         <p className="font-semibold">Monthly Budget</p>
@@ -43,7 +62,8 @@ function MonthlyBudget() {
           onChange={handleOnChange}
           value={monthlyBudget}
         />
-        {!isValidNumber && <p className="text-xs text-red-500">Please enter whole number</p>}
+        {!isValidNumber && <p className="text-xs text-red-500">Please enter budget</p>}
+
       </div>
 
       <div className="space-y-1 flex flex-col">
@@ -55,6 +75,7 @@ function MonthlyBudget() {
         </div>
       </div>
       <button className="text-black text-sm bg-green-400 p-1" onClick={handleSaveBudget}>Save budget</button>
+      {isServerError && <ErrorHandler serverMessage={serverMessage} />}
     </section>
   )
 }

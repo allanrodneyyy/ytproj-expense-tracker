@@ -16,6 +16,22 @@ export class Toast {
       })
     )
   }
+  error(msg) {
+    console.log(msg);
+    return (
+      toast.error(msg, {
+        position: "bottom-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: false,
+        progress: undefined,
+        theme: "light",
+        transition: Slide,
+      })
+    )
+  }
 
 
 }

@@ -7,16 +7,14 @@ const router = express.Router();
 let monthlyBudget = 0;
 
 router.get('/', (req, res) => {
-
   res.status(200).json(monthlyBudget)
 })
 
 
 router.post('/save_budget', checkSchema(budgetSchema), (req, res) => {
   const validatorResult = validationResult(req);
-  console.log(validatorResult);
   if (!validatorResult.isEmpty())
-    return res.status(404).json({ message: '404 status' })
+    return res.status(422).json({ message: '404 status' })
 
   const data = matchedData(req);
   monthlyBudget = data.budget;
