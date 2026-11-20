@@ -33,17 +33,6 @@ function MonthlyBudget() {
       setServerMessage(err.message);
     }
 
-
-
-    // try {
-    //   const response = await axios.post('/api/goals/save_budget', { budget: budgetElem });
-
-    //   if (response.status === 201)
-    //     console.log(response.data);
-    // } catch (err) {
-    //   console.log(err.message);
-    // }
-
   }
 
   return (
