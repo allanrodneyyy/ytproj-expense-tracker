@@ -4,6 +4,7 @@ import { check_amount } from "../../utils/check_amount";
 import { ErrorHandler } from "../Error/ErrorHandler";
 import { Toast } from "../../utils/Toast";
 import { Flip, ToastContainer } from "react-toastify";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState(0);
@@ -63,9 +64,16 @@ function MonthlyBudget() {
           <p>10000 remaining</p>
         </div>
       </div>
-      <button className="text-black text-sm bg-green-400 p-1" onClick={handleSaveBudget}>Save budget</button>
+      <div>
+        <button type="submit" className={`flex items-center justify-center gap-2 text-xs sm:text-sm p-2 font-semibold border border-gray-400 w-full rounded-lg bg-black text-white`} onClick={handleSaveBudget} >
+          <IoMdCheckmarkCircleOutline size={22} />
+          Save Budget
+        </button>
+      </div>
       {isServerError && <ErrorHandler serverMessage={serverMessage} />}
-    </section>
+
+
+    </section >
   )
 }
 
