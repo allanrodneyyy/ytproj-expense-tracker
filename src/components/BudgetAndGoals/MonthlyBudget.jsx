@@ -22,7 +22,6 @@ function MonthlyBudget() {
       const { data } = await axios.get('/api/goals/');
       setMonthlyBudget(data);
     }
-
     fetchBudget();
   }, [])
 
@@ -47,6 +46,7 @@ function MonthlyBudget() {
     try {
       const { data } = await axios.post('/api/goals/save_budget', { budget: budget });
       setMonthlyBudget(data);
+      toast.success('Successfully set a new budget');
     } catch (err) {
       setIsServerError(true);
       setServerMessage(err.message);
@@ -79,7 +79,7 @@ function MonthlyBudget() {
           <progress className="w-full" id="spent_progress" value="0" max="100"> 32% </progress>
           <div className="space-y-0.5 flex justify-between text-gray-500 text-xs">
             <p>0% used</p>
-            <p>10000 remaining</p>
+            <p>{monthlyBudget} remaining</p>
           </div>
         </div>
         <div>
@@ -90,6 +90,20 @@ function MonthlyBudget() {
           </button>
         </div>
       </form>
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Flip}
+      />
     </section >
   )
 }
