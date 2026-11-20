@@ -2,8 +2,7 @@ import { useState } from "react";
 import { expense_dropdown_data } from "../../data/expense_dropdown_data"
 import { income_dropdown_data } from "../../data/income_dropdown_data";
 import { transaction_type } from "../../data/transaction_type"
-import dayjs from "dayjs";
-import { Paginate_Recent } from "./Recent Transactions/Paginate_Recent";
+import convert_amount from "../../utils/convert_amount";
 
 
 export function RecentTransactions({ transactions }) {
@@ -54,7 +53,7 @@ export function RecentTransactions({ transactions }) {
                     {name}
                   </td>
                   <td className="text-right">
-                    {transaction.amount}
+                    {convert_amount(transaction.amount)}
                   </td>
                   <td className="text-center truncate">
                     {transaction.description}
