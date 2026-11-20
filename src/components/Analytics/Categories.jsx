@@ -1,4 +1,5 @@
 import axios from 'axios'
+import convert_amount from '../../utils/convert_amount'
 import {
   Chart as ChartJS,
   ArcElement,
@@ -35,7 +36,7 @@ export function Categories({ transactions }) {
   const data = {
     labels,
     datasets: [{
-      data: categories.map(category => category.amount)
+      data: categories.map(category => convert_amount(category.amount))
     }]
   }
 
