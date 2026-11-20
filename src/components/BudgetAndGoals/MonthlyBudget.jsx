@@ -16,6 +16,16 @@ function MonthlyBudget() {
   const toast = new Toast();
 
 
+  //UseEffect to get budget in the backend
+  useEffect(() => {
+    const fetchBudget = async () => {
+      const { data } = await axios.get('/api/goals/');
+      setMonthlyBudget(data);
+    }
+
+    fetchBudget();
+  }, [])
+
 
   //Simple validation for amount
   const handleOnChange = (e) => {
