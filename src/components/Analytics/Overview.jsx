@@ -13,6 +13,7 @@ import {
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2'
+import convert_amount from '../../utils/convert_amount';
 
 ChartJS.register(
   CategoryScale,
@@ -122,12 +123,12 @@ function Overview({ transactions }) {
     datasets: [
       {
         label: 'Income',
-        data: viewId === 'monthly' ? [income] : Object.values(incomeDaily).map((data) => data.income),
+        data: viewId === 'monthly' ? [convert_amount(income)] : Object.values(incomeDaily).map((data) => convert_amount(data.income)),
         backgroundColor: 'rgba(0,187,119)',
       },
       {
         label: 'Expense',
-        data: viewId === 'monthly' ? [expense] : Object.values(incomeDaily).map((data) => data.expense),
+        data: viewId === 'monthly' ? [convert_amount(expense)] : Object.values(incomeDaily).map((data) => convert_amount(data.expense)),
         backgroundColor: 'rgba(205,28,24)',
       }
     ],
