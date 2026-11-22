@@ -81,7 +81,7 @@ function MonthlyBudget() {
             <label for="spent_progress" className="text-sm  text-gray-500">Spent this month</label>
             <p className="font-semibold text-sm">{moneySpent} / {monthlyBudget}</p>
           </div>
-          <progress className="w-full" id="spent_progress" value="0" max="100"> 32% </progress>
+          <progress className="w-full" id="spent_progress" value={moneySpent} max={monthlyBudget}> </progress>
           <div className="space-y-0.5 flex justify-between text-gray-500 text-xs">
             <p>{get_percentage(moneySpent, monthlyBudget)}% used</p>
             <p>₱{(monthlyBudget - moneySpent)} remaining</p>
