@@ -8,6 +8,16 @@ export let transactions = [];
 
 router.get('/', (req, res) => {
   res.status(200).json(transactions);
+});
+
+router.get('/expenses', (req, res) => {
+  let amount = 0;
+  transactions
+    .filter(transaction => Number(transaction.type) === 2)
+    .map(transaction => {
+      amount += Number(transaction.amount)
+    })
+  res.status(200).json({ expenses: amount })
 })
 
 //Default router for transactions and with transaction filter.

@@ -10,8 +10,7 @@ import { useFormStatus } from "react-dom";
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState('');
   const [isValidNumber, setIsValidNumber] = useState(true);
-  const [isServerError, setIsServerError] = useState(false);
-  const [serverMessage, setServerMessage] = useState('');
+  const [moneySpent, setMoneySpent] = useState('');
   const { pending, data } = useFormStatus();
   const toast = new Toast();
 
@@ -19,7 +18,11 @@ function MonthlyBudget() {
   //UseEffect to get budget in the backend
   useEffect(() => {
     const fetchBudget = async () => {
-      const { data } = await axios.get('/api/goals/');
+      const [{ data }, { data: { expenses } }] = await Promise.all([
+        axios.get('/api/goals/'),
+        axios.get('/api/transactions/expenses')]);
+
+      setMoneySpent(expenses);
       setMonthlyBudget(data);
     }
     fetchBudget();
@@ -54,7 +57,6 @@ function MonthlyBudget() {
   }
 
   return (
-
     <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
       <div>
         <p className="font-semibold">Monthly Budget</p>
@@ -79,11 +81,11 @@ function MonthlyBudget() {
           <progress className="w-full" id="spent_progress" value="0" max="100"> 32% </progress>
           <div className="space-y-0.5 flex justify-between text-gray-500 text-xs">
             <p>0% used</p>
-            <p>{monthlyBudget} remaining</p>
+            <p>{moneySpent} / {monthlyBudget} remaining</p>
           </div>
         </div>
         <div>
-          <button type="submit" className={`flex items-center justify-center gap-2 text-xs sm:text-sm p-2 font-semibold border border-gray-400 w-full rounded-lg bg-black text-white`}
+          <button type="submit" className={`flex items-center justify-center gap-2 text-xs sm:text-sm p-2 font-semibold border border-gray-400 w-full rounded-lg bg-black text-white hover:cursor-pointer`}
             disabled={pending}>
             <IoMdCheckmarkCircleOutline size={22} />
             {pending ? 'Submitting' : 'Save Budget'}
