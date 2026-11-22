@@ -6,11 +6,12 @@ import { Toast } from "../../utils/Toast";
 import { Flip, ToastContainer } from "react-toastify";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { useFormStatus } from "react-dom";
+import { get_percentage } from "../../utils/get_percentage";
 
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState('');
   const [isValidNumber, setIsValidNumber] = useState(true);
-  const [moneySpent, setMoneySpent] = useState('');
+  const [moneySpent, setMoneySpent] = useState(0);
   const { pending, data } = useFormStatus();
   const toast = new Toast();
 
@@ -63,8 +64,8 @@ function MonthlyBudget() {
         <p className=" text-gray-500">Set and track your monthly spending limit</p>
       </div>
 
-      <form onSubmit={saveBudget}>
-        <div className="space-y-0.5">
+      <form onSubmit={saveBudget} className="flex flex-col gap-2">
+        <div className="space-y-5">
           <label for="budget" className="text-sm font-semibold">Budget Amount</label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
             type="text" name="budget" inputMode="numeric"
@@ -73,15 +74,17 @@ function MonthlyBudget() {
             value={monthlyBudget}
           />
           {!isValidNumber && <p className="text-xs text-red-500">Please enter budget</p>}
-
         </div>
 
-        <div className="space-y-1 flex flex-col">
-          <label for="spent_progress" className="text-sm  text-gray-500">Spent this month</label>
+        <div className="space-y-2 flex flex-col">
+          <div className="flex justify-between items-center">
+            <label for="spent_progress" className="text-sm  text-gray-500">Spent this month</label>
+            <p className="font-semibold text-sm">{moneySpent} / {monthlyBudget}</p>
+          </div>
           <progress className="w-full" id="spent_progress" value="0" max="100"> 32% </progress>
           <div className="space-y-0.5 flex justify-between text-gray-500 text-xs">
-            <p>0% used</p>
-            <p>{moneySpent} / {monthlyBudget} remaining</p>
+            <p>{get_percentage(moneySpent, monthlyBudget)}% used</p>
+            <p>₱{(monthlyBudget - moneySpent)} remaining</p>
           </div>
         </div>
         <div>
