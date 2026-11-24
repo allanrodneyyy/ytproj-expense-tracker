@@ -57,6 +57,8 @@ function MonthlyBudget() {
     }
   }
 
+
+
   return (
     <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
       <div>
@@ -81,7 +83,7 @@ function MonthlyBudget() {
             <label for="spent_progress" className="text-sm  text-gray-500">Spent this month</label>
             <p className="font-semibold text-sm">{moneySpent} / {monthlyBudget}</p>
           </div>
-          <progress className="w-full" id="spent_progress" value={moneySpent} max={monthlyBudget}> </progress>
+          <progress className="w-full rounded-2xl" id="spent_progress" value={moneySpent} max={monthlyBudget}> </progress>
           <div className="space-y-0.5 flex justify-between text-gray-500 text-xs">
             <p>{get_percentage(moneySpent, monthlyBudget)}% used</p>
             <p>₱{(monthlyBudget - moneySpent)} remaining</p>
@@ -94,7 +96,7 @@ function MonthlyBudget() {
             {pending ? 'Submitting' : 'Save Budget'}
           </button>
         </div>
-      </form>
+      </form >
 
       <ToastContainer
         position="bottom-right"

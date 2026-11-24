@@ -1,4 +1,29 @@
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { CircularProgressbar } from 'react-circular-progressbar';
+import 'react-circular-progressbar/dist/styles.css';
+
 function SavingsGoal() {
+
+  const [goal, setGoal] = useState('');
+
+  useEffect(() => {
+
+    const fetchGoal = async () => {
+      const { data } = await axios.get('/api/goals/get_savings');
+      setGoal(data);
+    }
+
+    fetchGoal();
+
+
+  }, [])
+
+  const handleKeyUp = async (e) => {
+    const savings = e.target.value;
+    const response = await axios.post('/api/goals/save_savings', { savings: savings });
+  }
+
   return (
     <>
       <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
@@ -8,12 +33,60 @@ function SavingsGoal() {
         </div>
         <div className="space-y-0.5">
           <label for="budget" className="text-sm font-semibold">Goal Amount</label>
-          <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm" type="text" name="" id="budget" />
+          <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
+            type="text" name="" id="budget" onBlur={handleKeyUp} />
         </div>
 
         <div className="space-y-1 flex justify-between">
           <label for="spent_progress" className="text-sm  text-gray-500">Current Savings</label>
           <p>Value / Value</p>
+        </div>
+
+        <div className='w-full flex justify-center'>
+          <div className='w-1/6'>
+            <CircularProgressbar
+              value={goal}
+              text={`${goal}%`}
+              styles={{
+                // Customize the root svg element
+                root: {},
+                // Customize the path, i.e. the "completed progress"
+                path: {
+                  // Path color
+                  stroke: `rgba(0, 150, 255)`,
+                  // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+                  strokeLinecap: 'round',
+                  // Customize transition animation
+                  transition: 'stroke-dashoffset 0.5s ease 0s',
+                },
+                // Customize the circle behind the path, i.e. the "total progress"
+                trail: {
+                  // Trail color
+                  stroke: '#d6d6d6',
+                  // Whether to use rounded or flat corners on the ends - can use 'butt' or 'round'
+                  strokeLinecap: 'butt',
+                  // Rotate the trail
+                  transform: 'rotate(0.25turn)',
+                  transformOrigin: 'center center',
+                },
+                // Customize the text
+                text: {
+                  // Text color
+                  fill: 'black',
+                  // Text size
+                  fontSize: '25px',
+                  // Text bold
+                  fontStyle: 'bold',
+                },
+                // Customize background - only used when the `background` prop is true
+                background: {
+                  fill: '#3e98c7',
+                },
+
+              }}
+            />
+
+          </div>
         </div>
       </section>
 
