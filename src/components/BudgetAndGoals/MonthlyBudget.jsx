@@ -1,9 +1,7 @@
 import axios from "axios";
-import { Children, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { check_amount } from "../../utils/check_amount";
-import { ErrorHandler } from "../Error/ErrorHandler";
 import { Toast } from "../../utils/Toast";
-import { Flip, ToastContainer } from "react-toastify";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { useFormStatus } from "react-dom";
 import { get_percentage } from "../../utils/get_percentage";
@@ -98,19 +96,6 @@ function MonthlyBudget() {
         </div>
       </form >
 
-      <ToastContainer
-        position="bottom-right"
-        autoClose={3000}
-        hideProgressBar
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-        transition={Flip}
-      />
     </section >
   )
 }

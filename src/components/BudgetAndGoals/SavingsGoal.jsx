@@ -2,10 +2,12 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { CircularProgressbar } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
+import { Toast } from '../../utils/Toast';
 
 function SavingsGoal() {
 
   const [goal, setGoal] = useState('');
+  const toast = new Toast();
 
   useEffect(() => {
 
@@ -22,6 +24,9 @@ function SavingsGoal() {
   const handleKeyUp = async (e) => {
     const savings = e.target.value;
     const response = await axios.post('/api/goals/save_savings', { savings: savings });
+
+    if (response.statusText === 'Created')
+      toast.success('Savings is set successfully');
   }
 
   return (

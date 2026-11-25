@@ -1,5 +1,6 @@
 import MonthlyBudget from "../components/BudgetAndGoals/MonthlyBudget";
 import SavingsGoal from "../components/BudgetAndGoals/SavingsGoal";
+import { Flip, ToastContainer } from "react-toastify";
 
 function BudgetAndGoals() {
   return (
@@ -16,6 +17,20 @@ function BudgetAndGoals() {
         </div>
 
       </div>
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Flip}
+      />
 
     </section>
   )
