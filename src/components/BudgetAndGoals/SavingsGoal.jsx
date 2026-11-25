@@ -4,22 +4,26 @@ import { CircularProgressbar } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import { Toast } from '../../utils/Toast';
 import { check_amount } from '../../utils/check_amount';
+import { get_percentage } from '../../utils/get_percentage';
 
 function SavingsGoal() {
 
   const [goal, setGoal] = useState('');
+  const [savings, setSavings] = useState(0);
   const [isValidNumber, setIsValidNumber] = useState(true);
   const toast = new Toast();
 
   useEffect(() => {
+    const fetchData = async () => {
+      const [{ data }, { data: { savings } }] = await Promise.all([
+        axios.get('/api/savings/'),
+        axios.get('/api/transactions/savings')]);
 
-    const fetchGoal = async () => {
-      const { data } = await axios.get('/api/savings/');
       setGoal(data);
+      setSavings(savings);
     }
 
-    fetchGoal();
-
+    fetchData();
   }, [])
 
   const handleOnChange = (e) => {
@@ -72,14 +76,15 @@ function SavingsGoal() {
 
         <div className="space-y-1 flex justify-between">
           <label for="spent_progress" className="text-sm  text-gray-500">Current Savings</label>
-          <p className="font-semibold text-sm">{0} / {goal}</p>
+          <p className="font-semibold text-sm">{savings} / {goal}</p>
         </div>
 
         <div className='w-full flex justify-center'>
           <div className='w-1/6'>
             <CircularProgressbar
-              value={goal}
-              text={`${goal}%`}
+              value={savings}
+              maxValue={goal}
+              text={`${get_percentage(savings, goal)}%`}
               styles={{
                 // Customize the root svg element
                 root: {},

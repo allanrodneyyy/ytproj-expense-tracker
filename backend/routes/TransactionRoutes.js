@@ -20,6 +20,16 @@ router.get('/expenses', (req, res) => {
   res.status(200).json({ expenses: amount })
 })
 
+router.get('/savings', (req, res) => {
+  let amount = 0;
+  transactions
+    .filter(transaction => Number(transaction.type) === 1)
+    .map(transaction => {
+      amount += Number(transaction.amount)
+    })
+  res.status(200).json({ savings: amount })
+})
+
 //Default router for transactions and with transaction filter.
 router.get('/recent_transaction', (req, res) => {
   const { start, end, type, category } = req.query;
