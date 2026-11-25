@@ -17,7 +17,7 @@ export const savingsSchema = {
   savings: {
     isInt: {
       options: {
-        min: 0,
+        min: 1,
         max: 999999
       }
     },

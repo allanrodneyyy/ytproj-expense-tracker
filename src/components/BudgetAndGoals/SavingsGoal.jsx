@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import { CircularProgressbar } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import { Toast } from '../../utils/Toast';
+import { check_amount } from '../../utils/check_amount';
 
 function SavingsGoal() {
 
   const [goal, setGoal] = useState('');
+  const [isValidNumber, setIsValidNumber] = useState(true);
   const toast = new Toast();
 
   useEffect(() => {
@@ -18,15 +20,37 @@ function SavingsGoal() {
 
     fetchGoal();
 
-
   }, [])
 
-  const handleKeyUp = async (e) => {
+  const handleOnChange = (e) => {
     const savings = e.target.value;
-    const response = await axios.post('/api/goals/save_savings', { savings: savings });
 
-    if (response.statusText === 'Created')
+    const checkedSavings = check_amount(savings);
+    setGoal(checkedSavings);
+    setIsValidNumber(true);
+  }
+
+  const handleKeyUp = async (e) => {
+    const goalAmountValue = e.target.value;
+
+    if (goalAmountValue === '' || Number(goalAmountValue) === 0)
+      return setIsValidNumber(false);
+
+    try {
+      const response = await axios.post('/api/goals/save_savings', { savings: goalAmountValue });
+      progressBarValue = response.data;
       toast.success('Savings is set successfully');
+    } catch (err) {
+      console.log(err.status);
+    }
+
+    // const response = await axios.post('/api/goals/save_savings', { savings: savings });
+
+
+
+    // if (response.status === '201')
+    //   toast.success('Savings is set successfully');
+    // else if (response.status === '422')
   }
 
   return (
@@ -39,7 +63,11 @@ function SavingsGoal() {
         <div className="space-y-0.5">
           <label for="budget" className="text-sm font-semibold">Goal Amount</label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
-            type="text" name="" id="budget" onBlur={handleKeyUp} />
+            type="text" name="" id="budget" inputMode='numeric'
+            value={goal}
+            onBlur={handleKeyUp}
+            onChange={handleOnChange} />
+          {!isValidNumber && <p className="text-xs text-red-500">Please enter valid goal</p>}
         </div>
 
         <div className="space-y-1 flex justify-between">
