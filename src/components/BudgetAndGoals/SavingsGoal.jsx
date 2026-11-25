@@ -14,7 +14,7 @@ function SavingsGoal() {
   useEffect(() => {
 
     const fetchGoal = async () => {
-      const { data } = await axios.get('/api/goals/get_savings');
+      const { data } = await axios.get('/api/savings/');
       setGoal(data);
     }
 
@@ -37,7 +37,7 @@ function SavingsGoal() {
       return setIsValidNumber(false);
 
     try {
-      const response = await axios.post('/api/goals/save_savings', { savings: goalAmountValue });
+      const response = await axios.post('/api/savings/save_savings', { savings: goalAmountValue });
       progressBarValue = response.data;
       toast.success('Savings is set successfully');
     } catch (err) {
@@ -58,9 +58,9 @@ function SavingsGoal() {
       <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
         <div>
           <p className="font-semibold">Savings Goal</p>
-          <p className="text-sm text-gray-500">Work towards your financial target</p>
+          <p className=" text-gray-500">Work towards your financial target</p>
         </div>
-        <div className="space-y-0.5">
+        <div className="flex flex-col gap-2">
           <label for="budget" className="text-sm font-semibold">Goal Amount</label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
             type="text" name="" id="budget" inputMode='numeric'
@@ -72,7 +72,7 @@ function SavingsGoal() {
 
         <div className="space-y-1 flex justify-between">
           <label for="spent_progress" className="text-sm  text-gray-500">Current Savings</label>
-          <p>Value / Value</p>
+          <p className="font-semibold text-sm">{0} / {goal}</p>
         </div>
 
         <div className='w-full flex justify-center'>
@@ -122,6 +122,7 @@ function SavingsGoal() {
           </div>
         </div>
       </section>
+
 
 
     </>
