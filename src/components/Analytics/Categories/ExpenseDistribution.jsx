@@ -7,7 +7,7 @@ import {
   Legend,
   Colors
 } from 'chart.js'
-import { Chart, Pie } from 'react-chartjs-2'
+import { Pie } from 'react-chartjs-2'
 ChartJS.register(
   ArcElement,
   Title,
@@ -16,13 +16,13 @@ ChartJS.register(
   Legend
 )
 
-function ExpenseDistribution({ categories }) {
-  const labels = categories.map((category) => category.name)
+function ExpenseDistribution({ expenseDistribution }) {
+  const labels = expenseDistribution.map((category) => category.name)
 
   const data = {
     labels,
     datasets: [{
-      data: categories.map(category => convert_amount(category.amount))
+      data: expenseDistribution.map(category => convert_amount(category.amount))
     }]
   }
 

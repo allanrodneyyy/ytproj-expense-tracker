@@ -83,7 +83,7 @@ router.get('/category_spending', (req, res) => {
         })
     })
 
-  res.status(200).json(category_spending);
+  res.status(200).json({ category: category_spending });
 })
 
 

@@ -1,13 +1,20 @@
 import axios from 'axios'
 import { useState, useEffect } from 'react';
 import ExpenseDistribution from './Categories/ExpenseDistribution';
+import CategorySpending from './Categories/CategorySpending';
 export function Categories({ transactions }) {
 
-  const [categories, setCategories] = useState([]);
+  const [expenseDistribution, setExpenseDistribution] = useState([]);
+  const [categorySpending, setCategorySpending] = useState([]);
 
   const fetchCategories = async () => {
-    const response = await axios.get('/api/analytics/expense_distribution');
-    setCategories(response.data);
+    const [{ data }, { data: { category } }] = await Promise.all([
+      axios.get('/api/analytics/expense_distribution'),
+      axios.get('/api/analytics/category_spending')
+    ])
+
+    setExpenseDistribution(data);
+    setCategorySpending(category)
   }
 
   useEffect(() => {
@@ -22,8 +29,8 @@ export function Categories({ transactions }) {
           <p className="font-semibold">Expense Distribution</p>
           <p className=" text-gray-500">Breakdown by category</p>
         </div>
-        {categories.length > 0 ?
-          <ExpenseDistribution categories={categories} />
+        {expenseDistribution.length > 0 ?
+          <ExpenseDistribution expenseDistribution={expenseDistribution} />
           :
           <p>No expense recorded</p>
         }
@@ -34,9 +41,11 @@ export function Categories({ transactions }) {
           <p className="font-semibold">Category Spending</p>
           <p className="text-sm text-gray-500">Amount spent per category</p>
         </div>
-        <div className="border h-75">
-
-        </div>
+        {categorySpending.length > 0 ?
+          <CategorySpending categorySpending={categorySpending} />
+          :
+          <p>No expense recorded</p>
+        }
       </section>
 
     </div>
