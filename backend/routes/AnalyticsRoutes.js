@@ -48,22 +48,18 @@ router.get('/expense_distribution', (req, res) => {
     .filter(transaction => Number(transaction.type) === 2)
     .map((transaction) => {
       const result = categories.find((cat) => Number(transaction.category) === Number(cat.id))
+      const ifExist = expense_distribution.find((data) => Number(data.id) === Number(result.id));
 
-      if (result) {
-        const ifExist =
-          expense_distribution.find((data) => Number(data.id) === Number(result.id));
+      if (ifExist)
+        ifExist.amount += Number(transaction.amount)
+      else
+        expense_distribution.push(
+          {
+            id: result.id,
+            name: result.name,
+            amount: Number(transaction.amount)
+          })
 
-        if (ifExist)
-          ifExist.amount += Number(transaction.amount)
-        else
-          expense_distribution.push(
-            {
-              id: result.id,
-              name: result.name,
-              amount: Number(transaction.amount)
-            })
-
-      }
     })
   res.status(200).json(expense_distribution);
 });
