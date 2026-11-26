@@ -138,8 +138,8 @@ function Overview({ transactions }) {
 
 
   return (
-    <div className="relative h-1/2 space-y-2.5">
-      <div className="sm:h-full h-full border shadow border-gray-300 rounded-2xl">
+    <div className="relative h-1/2 space-y-2.5 ">
+      <div className="sm:h-full h-full border shadow border-gray-300 rounded-2xl bg-white">
         <div className="p-5 flex justify-between items-center flex-wrap gap-2">
           <div>
             <p className="font-semibold">Income vs Expense Trend</p>

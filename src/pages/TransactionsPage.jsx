@@ -64,7 +64,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
   return (
     <Fragment>
       <div className="flex flex-1 flex-col p-10 gap-y-8 bg-gray-50">
-        <div className=" max-w-2xl w-full mx-auto space-y-6 ">
+        <div className=" max-w-2xl w-full mx-auto space-y-6  ">
           <header className="">
             <p className="font-bold text-3xl">Add Transaction</p>
             <p className="text-gray-500">Record your income or expense.</p>

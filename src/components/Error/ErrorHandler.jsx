@@ -1,13 +1,13 @@
-import { ToastContainer, Flip } from "react-toastify";
 import { Toast } from "../../utils/Toast";
 
-export function ErrorHandler({ serverMessage }) {
+export function ErrorHandler({ isServerError }) {
 
   const toast = new Toast();
-  const ERROR_MESSAGE = serverMessage;
+  const ERROR_MESSAGE = isServerError.err.message;
+  const WHERE_MESSAGE = isServerError.text;
 
-  if (ERROR_MESSAGE.includes(502)) {
-
+  if (ERROR_MESSAGE.includes(422)) {
+    toast.error(`There was an error ${WHERE_MESSAGE}`)
   }
 
 }

@@ -5,12 +5,14 @@ import 'react-circular-progressbar/dist/styles.css';
 import { Toast } from '../../utils/Toast';
 import { check_amount } from '../../utils/check_amount';
 import { get_percentage } from '../../utils/get_percentage';
+import { ErrorHandler } from '../Error/ErrorHandler';
 
 function SavingsGoal() {
 
   const [goal, setGoal] = useState('');
   const [savings, setSavings] = useState(0);
   const [isValidNumber, setIsValidNumber] = useState(true);
+  const [isServerError, setIsServerError] = useState(null);
   const toast = new Toast();
 
   useEffect(() => {
@@ -42,24 +44,16 @@ function SavingsGoal() {
 
     try {
       const response = await axios.post('/api/savings/save_savings', { savings: goalAmountValue });
-      progressBarValue = response.data;
+      setGoal(response.data);
       toast.success('Savings is set successfully');
     } catch (err) {
-      console.log(err.status);
+      setIsServerError({ err: err, text: 'in saving your goal' });
     }
-
-    // const response = await axios.post('/api/goals/save_savings', { savings: savings });
-
-
-
-    // if (response.status === '201')
-    //   toast.success('Savings is set successfully');
-    // else if (response.status === '422')
   }
 
   return (
     <>
-      <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
+      <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5 bg-white">
         <div>
           <p className="font-semibold">Savings Goal</p>
           <p className=" text-gray-500">Work towards your financial target</p>
@@ -126,6 +120,8 @@ function SavingsGoal() {
 
           </div>
         </div>
+
+        {isServerError && <ErrorHandler isServerError={isServerError} />}
       </section>
 
 

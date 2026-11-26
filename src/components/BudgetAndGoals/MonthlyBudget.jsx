@@ -58,7 +58,7 @@ function MonthlyBudget() {
 
 
   return (
-    <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5">
+    <section className="border border-gray-300 rounded-2xl shadow p-5 flex flex-col gap-5 bg-white">
       <div>
         <p className="font-semibold">Monthly Budget</p>
         <p className=" text-gray-500">Set and track your monthly spending limit</p>

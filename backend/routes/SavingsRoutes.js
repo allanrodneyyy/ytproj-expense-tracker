@@ -19,7 +19,6 @@ router.post('/save_savings', checkSchema(savingsSchema), (req, res) => {
 
   const data = matchedData(req);
   savingsGoal = data.savings;
-  console.log(savingsGoal);
 
   res.status(201).json(savingsGoal);
 })
