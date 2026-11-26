@@ -41,8 +41,9 @@ router.get('/monthly', (req, res) => {
 //End of Overview Route
 
 //Start of Categories Route
-router.get('/categories', (req, res) => {
-  const expensesCategories = [];
+//Expense Distribution
+router.get('/expense_distribution', (req, res) => {
+  const expense_distribution = [];
   transactions
     .filter(transaction => Number(transaction.type) === 2)
     .map((transaction) => {
@@ -50,12 +51,12 @@ router.get('/categories', (req, res) => {
 
       if (result) {
         const ifExist =
-          expensesCategories.find((data) => Number(data.id) === Number(result.id));
+          expense_distribution.find((data) => Number(data.id) === Number(result.id));
 
         if (ifExist)
           ifExist.amount += Number(transaction.amount)
         else
-          expensesCategories.push(
+          expense_distribution.push(
             {
               id: result.id,
               name: result.name,
@@ -64,7 +65,30 @@ router.get('/categories', (req, res) => {
 
       }
     })
-  res.status(200).json(expensesCategories);
+  res.status(200).json(expense_distribution);
 });
+
+//Category spending
+router.get('/category_spending', (req, res) => {
+  const category_spending = [];
+  transactions
+    .filter(transaction => Number(transaction.type) === 2)
+    .map(transaction => {
+      const isExisting = category_spending.find(data => Number(transaction.category) === Number(data.id))
+      const category = categories.find(category => Number(category.id) === Number(transaction.category));
+
+      if (isExisting)
+        isExisting.amount += Number(transaction.amount);
+      else
+        category_spending.push({
+          id: category.id,
+          name: category.name,
+          amount: Number(transaction.amount)
+        })
+    })
+
+  res.status(200).json(category_spending);
+})
+
 
 export default router;

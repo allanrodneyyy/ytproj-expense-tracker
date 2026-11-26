@@ -23,7 +23,7 @@ export function Categories({ transactions }) {
   const [categories, setCategories] = useState([]);
 
   const fetchCategories = async () => {
-    const response = await axios.get('/api/analytics/categories');
+    const response = await axios.get('/api/analytics/expense_distribution');
     setCategories(response.data);
   }
 
