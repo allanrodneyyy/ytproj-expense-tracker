@@ -1,23 +1,6 @@
 import axios from 'axios'
-import convert_amount from '../../utils/convert_amount'
-import {
-  Chart as ChartJS,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-  Colors
-} from 'chart.js'
-import { useEffect, useState } from 'react'
-import { Chart, Pie } from 'react-chartjs-2'
-
-ChartJS.register(
-  ArcElement,
-  Title,
-  Tooltip,
-  Colors,
-  Legend
-)
+import { useState, useEffect } from 'react';
+import ExpenseDistribution from './Categories/ExpenseDistribution';
 export function Categories({ transactions }) {
 
   const [categories, setCategories] = useState([]);
@@ -31,30 +14,6 @@ export function Categories({ transactions }) {
     fetchCategories();
   }, [transactions])
 
-  const labels = categories.map((category) => category.name)
-
-  const data = {
-    labels,
-    datasets: [{
-      data: categories.map(category => convert_amount(category.amount))
-    }]
-  }
-
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom'
-      },
-      colors: {
-        forceOverride: true
-      }
-    },
-    layout: {
-      padding: 30
-    }
-  };
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -64,9 +23,7 @@ export function Categories({ transactions }) {
           <p className=" text-gray-500">Breakdown by category</p>
         </div>
         {categories.length > 0 ?
-          <div className="h-75">
-            <Pie options={options} data={data} />
-          </div>
+          <ExpenseDistribution categories={categories} />
           :
           <p>No expense recorded</p>
         }
