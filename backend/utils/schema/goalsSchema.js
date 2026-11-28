@@ -1,12 +1,12 @@
 export const budgetSchema = {
   budget: {
-    isInt: {
+    isFloat: {
       options: {
-        min: 0,
-        max: 999999
+        min: 1.00,
+        max: 999999.99
       }
     },
-    errorMessage: 'Budget should be between 0 - 999999',
+    errorMessage: 'Budget should be between 1 - 999999.99',
     notEmpty: {
       errorMessage: 'Budget cannot be empty'
     }
@@ -15,13 +15,13 @@ export const budgetSchema = {
 
 export const savingsSchema = {
   savings: {
-    isInt: {
+    isFloat: {
       options: {
-        min: 1,
-        max: 999999
+        min: 1.00,
+        max: 999999.99
       }
     },
-    errorMessage: 'Budget should be between 0 - 999999',
+    errorMessage: 'Budget should be between 1 - 999999.99',
     notEmpty: {
       errorMessage: 'Budget cannot be empty'
     }

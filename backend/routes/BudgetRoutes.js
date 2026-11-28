@@ -13,6 +13,7 @@ router.get('/', (req, res) => {
 
 //Save budget
 router.post('/save_budget', checkSchema(budgetSchema), (req, res) => {
+  console.log(req.body);
   const validatorResult = validationResult(req);
   if (!validatorResult.isEmpty())
     return res.status(422).json({ message: '404 status' })

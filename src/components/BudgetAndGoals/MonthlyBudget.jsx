@@ -5,6 +5,7 @@ import { Toast } from "../../utils/Toast";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { useFormStatus } from "react-dom";
 import { get_percentage } from "../../utils/get_percentage";
+import convert_amount from "../../utils/convert_amount";
 
 function MonthlyBudget() {
   const [monthlyBudget, setMonthlyBudget] = useState('');
@@ -31,7 +32,7 @@ function MonthlyBudget() {
   //Simple validation for amount
   const handleOnChange = (e) => {
     const numberValue = check_amount(e.target.value);
-    setMonthlyBudget(numberValue);
+    setMonthlyBudget(convert_amount(numberValue));
     setIsValidNumber(true);
   }
 
@@ -42,7 +43,7 @@ function MonthlyBudget() {
     const formData = new FormData(e.target)
     const { budget } = Object.fromEntries(formData);
 
-    if (budget === '' || Number(budget) === 0)
+    if (budget === '' || Number(budget) < 1)
       return setIsValidNumber(false);
 
     try {
@@ -50,7 +51,6 @@ function MonthlyBudget() {
       setMonthlyBudget(data);
       toast.success('Successfully set a new budget');
     } catch (err) {
-      setIsServerError(true);
       setServerMessage(err.message);
     }
   }
@@ -66,7 +66,9 @@ function MonthlyBudget() {
 
       <form onSubmit={saveBudget} className="flex flex-col gap-2">
         <div className="space-y-5">
-          <label for="budget" className="text-sm font-semibold">Budget Amount</label>
+          <label for="budget" className="text-sm font-semibold">Budget Amount
+            <span className="text-sm font-normal text-gray-400 m-2">(Please add budget in cents)</span>
+          </label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
             type="text" name="budget" inputMode="numeric"
             // ref={budgetRef}

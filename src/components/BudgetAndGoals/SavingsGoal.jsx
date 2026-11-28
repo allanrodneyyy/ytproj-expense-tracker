@@ -6,6 +6,7 @@ import { Toast } from '../../utils/Toast';
 import { check_amount } from '../../utils/check_amount';
 import { get_percentage } from '../../utils/get_percentage';
 import { ErrorHandler } from '../Error/ErrorHandler';
+import convert_amount from '../../utils/convert_amount';
 
 function SavingsGoal() {
 
@@ -32,14 +33,14 @@ function SavingsGoal() {
     const savings = e.target.value;
 
     const checkedSavings = check_amount(savings);
-    setGoal(checkedSavings);
+    setGoal(convert_amount(checkedSavings));
     setIsValidNumber(true);
   }
 
   const handleKeyUp = async (e) => {
     const goalAmountValue = e.target.value;
 
-    if (goalAmountValue === '' || Number(goalAmountValue) === 0)
+    if (goalAmountValue === '' || Number(goalAmountValue) < 1)
       return setIsValidNumber(false);
 
     try {
@@ -59,7 +60,9 @@ function SavingsGoal() {
           <p className=" text-gray-500">Work towards your financial target</p>
         </div>
         <div className="flex flex-col gap-2">
-          <label for="budget" className="text-sm font-semibold">Goal Amount</label>
+          <label for="budget" className="text-sm font-semibold">Goal Amount
+            <span className="text-sm font-normal text-gray-400 m-2">(Please add goal in cents)</span>
+          </label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
             type="text" name="" id="budget" inputMode='numeric'
             value={goal}
