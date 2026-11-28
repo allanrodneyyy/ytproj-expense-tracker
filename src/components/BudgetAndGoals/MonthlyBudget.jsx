@@ -19,11 +19,11 @@ function MonthlyBudget() {
   useEffect(() => {
     const fetchBudget = async () => {
       const [{ data }, { data: { expenses } }] = await Promise.all([
-        axios.get('/api/goals/'),
+        axios.get('/api/budget/'),
         axios.get('/api/transactions/expenses')]);
 
-      setMoneySpent(expenses);
-      setMonthlyBudget(data);
+      setMoneySpent(convert_amount(expenses));
+      setMonthlyBudget(convert_amount(data));
     }
     fetchBudget();
   }, [])
@@ -71,6 +71,7 @@ function MonthlyBudget() {
           </label>
           <input className="w-full border border-gray-100 bg-gray-100 py-1.5 px-2 rounded-lg text-sm"
             type="text" name="budget" inputMode="numeric"
+            placeholder="0.00"
             // ref={budgetRef}
             onChange={handleOnChange}
             value={monthlyBudget}

@@ -22,8 +22,8 @@ function SavingsGoal() {
         axios.get('/api/savings/'),
         axios.get('/api/transactions/savings')]);
 
-      setGoal(data);
-      setSavings(savings);
+      setGoal(convert_amount(data));
+      setSavings(convert_amount(savings));
     }
 
     fetchData();

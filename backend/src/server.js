@@ -21,7 +21,7 @@ const loggingMiddleware = (req, res, next) => {
 app.use(loggingMiddleware);
 app.use('/api/transactions', transactionRouter);
 app.use('/api/analytics', analyticsRouter);
-app.use('/api/goals', budgetRoutes);
+app.use('/api/budget', budgetRoutes);
 app.use('/api/savings', savingsRoutes);
 
 app.use((req, res, next) => {
