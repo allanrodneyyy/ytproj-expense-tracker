@@ -2,11 +2,11 @@ import { Fragment, useState } from "react";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { expense_dropdown_data } from "../data/expense_dropdown_data"
 import { income_dropdown_data } from "../data/income_dropdown_data";
-import { AddTransaction } from "../components/Transactions/AddTransaction";
 import { ToastContainer, toast, Flip } from 'react-toastify';
 import { Toast } from "../utils/Toast";
 import axios from "axios";
 import { check_amount } from "../utils/check_amount";
+import convert_amount from "../utils/convert_amount";
 
 export function Transactions({ setTransactions, loadTransactions }) {
 
@@ -38,7 +38,8 @@ export function Transactions({ setTransactions, loadTransactions }) {
 
   const handleAmountOnChange = (e) => {
     const amountInCents = check_amount(e.target.value);
-    setAmount(amountInCents);
+    console.log(amountInCents);
+    setAmount(convert_amount(amountInCents));
   }
 
   function handleSubmit(e) {
@@ -118,7 +119,7 @@ export function Transactions({ setTransactions, loadTransactions }) {
                   <p>*</p>
                 </div>
                 <input className="px-2 py-1 border border-gray-300 rounded-lg bg-gray-100 placeholder: text-sm"
-                  type="text" name="amount" id="amount" placeholder="Please enter amount in cents"
+                  type="text" name="amount" id="amount" placeholder="0.00"
                   onChange={handleAmountOnChange}
                   value={amount}
                 />
