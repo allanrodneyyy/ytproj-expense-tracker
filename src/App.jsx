@@ -9,6 +9,7 @@ import { Nav } from './components/Nav';
 import { Aside } from './components/Aside';
 import axios from 'axios';
 import BudgetAndGoals from './pages/BudgetAndGoals';
+import SettingsPage from './pages/SettingsPage';
 
 function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
@@ -68,6 +69,7 @@ function App() {
           />} />
           <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
           <Route path="budget" element={<BudgetAndGoals />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Routes>
       </div>
     </>

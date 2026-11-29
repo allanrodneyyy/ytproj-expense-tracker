@@ -1,0 +1,48 @@
+import { Fragment, useState } from "react";
+
+function SettingsPage() {
+
+  const [menuId, setMenuId] = useState(null);
+
+  const menus = [{
+    id: 0,
+    title: 'Appearance'
+  }, {
+    id: 1,
+    title: 'Data'
+  }];
+
+
+  console.log(menuId);
+
+
+  return (
+    <Fragment>
+      <section className="flex flex-1 flex-col p-10">
+        <div className="max-w-2xl w-full mx-auto space-y-6">
+          <header className="">
+            <p className="font-bold text-3xl">Settings</p>
+            <p className="text-gray-500">Manage your apps appearance and data</p>
+          </header>
+
+          <div className="grid grid-cols-2 p-1 bg-gray-200 rounded-2xl text-center">
+            {menus.map((menu) => {
+              return (
+                <div key={menu.id} id={menu.id} onClick={() => setMenuId(menu.id)}
+                  className={`hover:cursor-pointer ${Number(menu.id) === Number(menuId) ? 'bg-white' : 'bg-gray-200'}
+                  p-1 rounded-2xl font-semibold text-sm`}>
+                  <p className="font-semibold">{menu.title}</p>
+                </div>
+              )
+            })}
+          </div>
+
+
+        </div>
+      </section>
+    </Fragment>
+  )
+}
+
+
+export default SettingsPage;

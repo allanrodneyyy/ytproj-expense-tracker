@@ -28,5 +28,6 @@ export const nav = [{
 }, {
   id: 5,
   name: 'Settings',
-  icon: <IoSettingsOutline />
+  icon: <IoSettingsOutline />,
+  link: '/settings'
 }]
