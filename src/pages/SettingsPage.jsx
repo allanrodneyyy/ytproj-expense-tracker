@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import Appearance from "../components/Settings/Appearance";
 
 function SettingsPage() {
 
@@ -11,9 +12,6 @@ function SettingsPage() {
     id: 1,
     title: 'Data'
   }];
-
-
-  console.log(menuId);
 
 
   return (
@@ -37,6 +35,8 @@ function SettingsPage() {
             })}
           </div>
 
+
+          {menuId === 0 && <Appearance />}
 
         </div>
       </section>
