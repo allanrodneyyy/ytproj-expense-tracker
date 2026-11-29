@@ -4,6 +4,7 @@ import Appearance from "../components/Settings/Appearance";
 function SettingsPage() {
 
   const [menuId, setMenuId] = useState(null);
+  const [lightMode, setLightMode] = useState('');
 
   const menus = [{
     id: 0,
@@ -16,8 +17,8 @@ function SettingsPage() {
 
   return (
     <Fragment>
-      <section className="flex flex-1 flex-col p-10">
-        <div className="max-w-2xl w-full mx-auto space-y-6">
+      <section className="flex flex-1 flex-col p-10 bg-gray-50 ">
+        <div className="max-w-3xl w-full mx-auto space-y-6">
           <header className="">
             <p className="font-bold text-3xl">Settings</p>
             <p className="text-gray-500">Manage your apps appearance and data</p>
@@ -36,7 +37,7 @@ function SettingsPage() {
           </div>
 
 
-          {menuId === 0 && <Appearance />}
+          {menuId === 0 && <Appearance setLightMode={setLightMode} lightMode={lightMode} />}
 
         </div>
       </section>
