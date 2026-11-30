@@ -4,7 +4,7 @@ import Appearance from "../components/Settings/Appearance";
 function SettingsPage() {
 
   const [menuId, setMenuId] = useState(0);
-  const [lightMode, setLightMode] = useState(true);
+  const [lightMode, setLightMode] = useState(false);
 
   const menus = [{
     id: 0,
