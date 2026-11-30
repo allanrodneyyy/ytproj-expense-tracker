@@ -28,7 +28,7 @@ function CategorySpending({ categorySpending }) {
   const data = {
     labels,
     datasets: [{
-      data: categorySpending.map(category => convert_amount(category.amount)),
+      data: categorySpending.map(category => category.amount),
       backgroundColor: '#0096FF'
     }],
   }

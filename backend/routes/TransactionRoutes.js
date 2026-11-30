@@ -1,6 +1,7 @@
 import { Router } from 'express'
-import { body, checkSchema, matchedData, query, validationResult } from 'express-validator';
+import { checkSchema, matchedData, validationResult } from 'express-validator';
 import { transactionValidationSchema } from '../utils/schema/validationSchema.js';
+import dayjs from 'dayjs';
 
 const router = Router();
 
@@ -32,23 +33,33 @@ router.get('/savings', (req, res) => {
 
 //Default router for transactions and with transaction filter.
 router.get('/recent_transaction', (req, res) => {
-  const { start, end, type, category } = req.query;
+  const { date, type, category } = req.query;
 
-  const FILTER_TRANSACTION = transactions && (
-    transactions.filter((tran) => {
-      //This is when the category is all categories but with type and date.
+  const FILTER_START_DATE = dayjs().month(date).startOf('month').format('YYYY-MM-DD');
+  const FILTER_END_DATE = dayjs().month(date).endOf('month').format('YYYY-MM-DD');
+
+  if (transactions.length === 0)
+    res.status(200).json(transactions);
+
+  const filteredTransaction = transactions
+    .filter(transaction => {
+
       if (Number(category) === 0)
-        return (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
+        return (
+          (FILTER_START_DATE <= transaction.date && FILTER_END_DATE >= transaction.date)
+          && Number(transaction.type) === Number(type)
+        )
 
-      //For filtering type
-      const TYPE_FILTER = (start < tran.date && end > tran.date) && (Number(tran.type) === Number(type));
-      //For filtering category
-      const CATEGORY_FILTER = (start < tran.date && end > tran.date) && (Number(tran.category) === Number(category));
+      const TYPE_FILTER = ((FILTER_START_DATE <= transaction.date && FILTER_END_DATE >= transaction.date)
+        && Number(transaction.type) === Number(type));
+      const CATEGORY_FILTER = ((FILTER_START_DATE <= transaction.date && FILTER_END_DATE >= transaction.date)
+        && Number(transaction.category) === Number(category));
 
       return TYPE_FILTER && CATEGORY_FILTER
     })
-  );
-  res.json(FILTER_TRANSACTION);
+
+
+  res.status(200).json(filteredTransaction);
 });
 
 

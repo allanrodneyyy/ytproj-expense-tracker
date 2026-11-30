@@ -5,7 +5,6 @@ import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "../../data/categories";
 import axios from "axios";
-import convert_amount from "../../utils/convert_amount";
 
 function SmallBoxes({ transactions, topCategory, setTopCategory }) {
 
@@ -85,14 +84,14 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
           <p className="font-semibold text-sm">Total Income</p>
           <IoIosTrendingUp color="green" />
         </div>
-        <p className="text-green-600 font-bold">${convert_amount(totals.totalIncome)}</p>
+        <p className="text-green-600 font-bold">${totals.totalIncome}</p>
       </div >
       <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
         <div className="flex justify-between mb-5 items-center">
           <p className="font-semibold text-sm">Total Expense</p>
           <IoIosTrendingDown color="red" />
         </div>
-        <p className="text-red-600 font-bold">${convert_amount(totals.totalExpense)}</p>
+        <p className="text-red-600 font-bold">${totals.totalExpense}</p>
       </div>
 
       <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">
@@ -100,7 +99,7 @@ function SmallBoxes({ transactions, topCategory, setTopCategory }) {
           <p className="font-semibold text-sm">Balance</p>
           <SlWallet color="blue" />
         </div>
-        <p className="text-blue-600 font-bold">${convert_amount(totals.totalBalance)}</p>
+        <p className="text-blue-600 font-bold">${totals.totalBalance}</p>
       </div>
 
       <div className="border border-gray-300 py-6 px-5 bg-white rounded-2xl ">

@@ -22,7 +22,7 @@ function ExpenseDistribution({ expenseDistribution }) {
   const data = {
     labels,
     datasets: [{
-      data: expenseDistribution.map(category => convert_amount(category.amount))
+      data: expenseDistribution.map(category => category.amount)
     }]
   }
 

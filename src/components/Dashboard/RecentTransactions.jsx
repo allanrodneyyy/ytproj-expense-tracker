@@ -53,7 +53,7 @@ export function RecentTransactions({ transactions }) {
                     {name}
                   </td>
                   <td className="text-right">
-                    {convert_amount(transaction.amount)}
+                    {transaction.amount}
                   </td>
                   <td className="text-center truncate">
                     {transaction.description}

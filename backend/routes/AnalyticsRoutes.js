@@ -21,7 +21,7 @@ router.get('/monthly', (req, res) => {
     if (!acc.expense)
       acc.expense = 0
 
-    if ((FILTER_START_DATE < curr.date && FILTER_END_DATE > curr.date))
+    if ((FILTER_START_DATE <= curr.date && FILTER_END_DATE >= curr.date))
       if (Number(curr.type) === 1)
         acc.income += Number(curr.amount);
       else

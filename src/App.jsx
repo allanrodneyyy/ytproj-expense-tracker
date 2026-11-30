@@ -27,8 +27,7 @@ function App() {
     try {
       const response = await axios.get('/api/transactions/recent_transaction', {
         params: {
-          start: dayjs().month(Number(timePeriodFilter)).startOf('month').format('YYYY-MM-DD'),
-          end: dayjs().month(Number(timePeriodFilter)).endOf('month').format('YYYY-MM-DD'),
+          date: timePeriodFilter,
           category: categoryFilter,
           type: transactionTypeFilter
         }

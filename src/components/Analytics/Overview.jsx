@@ -102,6 +102,9 @@ function Overview({ transactions }) {
     setIncomeDaily(holder);
   }
 
+  console.log(income);
+  console.log(expense);
+
   //Options for the Bar chart
   const options = {
     responsive: true,
@@ -123,12 +126,12 @@ function Overview({ transactions }) {
     datasets: [
       {
         label: 'Income',
-        data: viewId === 'monthly' ? [convert_amount(income)] : Object.values(incomeDaily).map((data) => convert_amount(data.income)),
+        data: viewId === 'monthly' ? [income] : Object.values(incomeDaily).map((data) => data.income),
         backgroundColor: 'rgba(0,187,119)',
       },
       {
         label: 'Expense',
-        data: viewId === 'monthly' ? [convert_amount(expense)] : Object.values(incomeDaily).map((data) => convert_amount(data.expense)),
+        data: viewId === 'monthly' ? [expense] : Object.values(incomeDaily).map((data) => data.expense),
         backgroundColor: 'rgba(205,28,24)',
       }
     ],
