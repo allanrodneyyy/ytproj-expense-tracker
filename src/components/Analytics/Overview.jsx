@@ -102,9 +102,6 @@ function Overview({ transactions }) {
     setIncomeDaily(holder);
   }
 
-  console.log(income);
-  console.log(expense);
-
   //Options for the Bar chart
   const options = {
     responsive: true,

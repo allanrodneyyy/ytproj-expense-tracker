@@ -1,6 +1,10 @@
 import { RxHamburgerMenu } from "react-icons/rx";
+import { MdOutlineLightMode, MdDarkMode } from "react-icons/md";
+import { useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
 
 export function Nav({ handleOpen }) {
+  const { lightMode, setLightMode } = useContext(ThemeContext);
 
   return (
     <div className="">
@@ -10,10 +14,21 @@ export function Nav({ handleOpen }) {
       '>
         <div className="flex sm:hidden gap-3">
           <button className="sm:hidden block" onClick={handleOpen}><RxHamburgerMenu /></button>
-          <p>Expense Tracker</p>
+          <p className="">Expense Tracker</p>
         </div>
-        <p className="sm:block hidden">Expense Tracker</p>
-        <p>Icon</p>
+        <p className="sm:block hidden font-bold">Expense Tracker</p>
+        <div className="flex items-center gap-x-5 relative">
+          {!lightMode && <button className="right-12 rounded hover:bg-gray-100 hover:cursor-pointer absolute p-2"
+            onClick={() => setLightMode(prev => !prev)}>
+            <MdOutlineLightMode />
+          </button>}
+          {lightMode && <button className="right-12 rounded hover:bg-gray-100 hover:cursor-pointer absolute p-2"
+            onClick={() => setLightMode(prev => !prev)}>
+            <MdDarkMode />
+          </button>}
+          <p className="right-0 border px-2 py-1.5 rounded-4xl absolute bg-blue-600 text-white">AR</p>
+        </div>
+
       </header >
     </div>
 

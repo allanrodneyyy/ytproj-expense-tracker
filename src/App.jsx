@@ -10,13 +10,18 @@ import { Aside } from './components/Aside';
 import axios from 'axios';
 import BudgetAndGoals from './pages/BudgetAndGoals';
 import SettingsPage from './pages/SettingsPage';
+import { ThemeContext } from './context/ThemeContext';
 
 function App() {
   const [burgerIsOpen, setBurgerIsOpen] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [lightMode, setLightMode] = useState(false);
+
+
   //Use for Aside component
   const [navigationId, setNavigationId] = useState(JSON.parse(localStorage.getItem('navigationId')) || 0);
+
   //For filtering data
   const MONTH = dayjs().month();
   const [timePeriodFilter, setTimePeriodFilter] = useState(Number(MONTH));
@@ -53,24 +58,32 @@ function App() {
 
   return (
     <>
-      <Nav handleOpen={handleOpen} />
-      <div className='flex sm:static relative'>
-        <Aside burgerIsOpen={burgerIsOpen} setBurgerIsOpen={setBurgerIsOpen} setNavigationId={setNavigationId} navigationId={navigationId} />
-        <Routes>
-          <Route index element={<Dashboard transactions={transactions} setTimePeriodFilter={setTimePeriodFilter}
-            timePeriodFilter={timePeriodFilter}
-            setCategoryFilter={setCategoryFilter}
-            setTransactionTypeFilter={setTransactionTypeFilter}
-            loading={loading} setLoading={setLoading} />}
-          />
-          <Route path="transactions" element={<Transactions
-            setTransactions={setTransactions} loadTransactions={loadTransactions}
-          />} />
-          <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
-          <Route path="budget" element={<BudgetAndGoals />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Routes>
-      </div>
+      <ThemeContext value={{ lightMode, setLightMode }}>
+        <Nav handleOpen={handleOpen} />
+        <div className='flex sm:static relative'>
+          <Aside burgerIsOpen={burgerIsOpen}
+            setBurgerIsOpen={setBurgerIsOpen}
+            setNavigationId={setNavigationId}
+            navigationId={navigationId} />
+          <Routes>
+            <Route index element={<Dashboard
+              transactions={transactions}
+              setTimePeriodFilter={setTimePeriodFilter}
+              timePeriodFilter={timePeriodFilter}
+              setCategoryFilter={setCategoryFilter}
+              setTransactionTypeFilter={setTransactionTypeFilter}
+              loading={loading} setLoading={setLoading} />}
+            />
+            <Route path="transactions" element={<Transactions
+              setTransactions={setTransactions}
+              loadTransactions={loadTransactions}
+            />} />
+            <Route path="analytics" element={<AnalyticsPage transactions={transactions} />} />
+            <Route path="budget" element={<BudgetAndGoals />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Routes>
+        </div>
+      </ThemeContext >
     </>
 
   )

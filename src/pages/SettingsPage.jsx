@@ -1,10 +1,12 @@
-import { Fragment, useState } from "react";
+import { Fragment, useContext, useState } from "react";
 import Appearance from "../components/Settings/Appearance";
+import { ThemeContext } from "../context/ThemeContext";
 
 function SettingsPage() {
 
+  const { lightMode, setLightMode } = useContext(ThemeContext);
+
   const [menuId, setMenuId] = useState(0);
-  const [lightMode, setLightMode] = useState(false);
 
   const menus = [{
     id: 0,
