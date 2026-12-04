@@ -39,7 +39,7 @@ function SettingsPage() {
           </div>
 
 
-          {menuId === 0 && <Appearance setLightMode={setLightMode} lightMode={lightMode} />}
+          {menuId === 0 && <Appearance />}
 
         </div>
       </section>

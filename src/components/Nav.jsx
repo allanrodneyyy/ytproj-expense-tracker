@@ -7,7 +7,7 @@ export function Nav({ handleOpen }) {
   const { lightMode, setLightMode } = useContext(ThemeContext);
 
   return (
-    <div className="">
+    <div className="bg-(--bg) text-(--font-color)">
       <header className='flex justify-between 
       border-b border-b-gray-200
       p-5 
@@ -18,7 +18,7 @@ export function Nav({ handleOpen }) {
         </div>
         <p className="sm:block hidden font-bold">Expense Tracker</p>
         <div className="flex items-center gap-x-5 relative">
-          {!lightMode && <button className="right-12 rounded hover:bg-gray-100 hover:cursor-pointer absolute p-2"
+          {!lightMode && <button className="right-12 rounded hover:cursor-pointer absolute p-2"
             onClick={() => setLightMode(prev => !prev)}>
             <MdOutlineLightMode />
           </button>}
@@ -26,7 +26,7 @@ export function Nav({ handleOpen }) {
             onClick={() => setLightMode(prev => !prev)}>
             <MdDarkMode />
           </button>}
-          <p className="right-0 border px-2 py-1.5 rounded-4xl absolute bg-blue-600 text-white">AR</p>
+          <p className="right-0 px-2 py-1.5 rounded-4xl absolute bg-blue-600 text-white">AR</p>
         </div>
 
       </header >

@@ -16,7 +16,7 @@ export function Aside({ burgerIsOpen, setBurgerIsOpen, setNavigationId, navigati
 
   return (
     <Fragment>
-      <aside className='hidden flex-col px-5 py-5 min-h-screen border-r-gray-300 border-r sm:flex'>
+      <aside className='bg-(--bg) text-(--font-color) hidden flex-col px-5 py-5 min-h-screen border-r-gray-300 border-r sm:flex'>
         {nav.map((item) => (
           <a key={item.id} className={`flex gap-2 py-2 px-5 mb-4 items-center cursor-pointer hover:bg-gray-100 rounded-md
           ${Number(navigationId) === Number(item.id) ? 'bg-blue-50 text-blue-600 rounded-md' : 'bg-white'}`}

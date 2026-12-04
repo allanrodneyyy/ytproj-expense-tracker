@@ -1,6 +1,9 @@
+import { useContext } from 'react';
 import './Appearance.css'
+import { ThemeContext } from '../../context/ThemeContext';
 
-function Appearance({ setLightMode, lightMode }) {
+function Appearance() {
+  const { lightMode, setLightMode } = useContext(ThemeContext);
 
   return (
     <section className="border border-gray-200 w-full flex flex-col bg-white p-5 rounded-2xl gap-5">

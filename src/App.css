@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+:root {
+  --bg: white;
+  --font-color: black;
+}
+
+[data-theme='false'] {
+  --bg: rgb(18, 18, 40);
+  --font-color: white;
+}

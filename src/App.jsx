@@ -57,7 +57,7 @@ function App() {
 
 
   return (
-    <>
+    <div data-theme={lightMode}>
       <ThemeContext value={{ lightMode, setLightMode }}>
         <Nav handleOpen={handleOpen} />
         <div className='flex sm:static relative'>
@@ -84,7 +84,7 @@ function App() {
           </Routes>
         </div>
       </ThemeContext >
-    </>
+    </div>
 
   )
 }
