@@ -47,7 +47,7 @@ function MonthlyBudget() {
       return setIsValidNumber(false);
 
     try {
-      const { data } = await axios.post('/api/goals/save_budget', { budget: budget });
+      const { data } = await axios.post('/api/budget/save_budget', { budget: budget });
       setMonthlyBudget(data);
       toast.success('Successfully set a new budget');
     } catch (err) {
