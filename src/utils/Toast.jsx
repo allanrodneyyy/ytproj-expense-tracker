@@ -17,7 +17,6 @@ export class Toast {
     )
   }
   error(msg) {
-    console.log(msg);
     return (
       toast.error(msg, {
         position: "bottom-right",

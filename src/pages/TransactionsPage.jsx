@@ -32,13 +32,13 @@ export function Transactions({ setTransactions, loadTransactions }) {
         }, 1000)
       }
     } catch (err) {
-      throw new Error(err);
+      setSubmitButton(false);
+      toast.error(err.response?.data?.message || 'Unable to save transaction.');
     }
   }
 
   const handleAmountOnChange = (e) => {
     const amountInCents = check_amount(e.target.value);
-    console.log(amountInCents);
     setAmount(convert_amount(amountInCents));
   }
 

@@ -64,7 +64,6 @@ router.get('/recent_transaction', (req, res) => {
 
 
 router.post('/', checkSchema(transactionValidationSchema), (req, res) => {
-  console.log(req.body);
   const validatorResult = validationResult(req);
   if (!validatorResult.isEmpty())
     return res.status(404).json({ message: validatorResult.array() })
