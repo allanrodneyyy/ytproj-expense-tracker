@@ -18,7 +18,10 @@ app.use('/api/analytics', analyticsRouter);
 app.use('/api/budget', budgetRoutes);
 app.use('/api/savings', savingsRoutes);
 
-app.use((req, res, next) => {
+app.use((req, res) => {
+  if (req.path.startsWith('/api/'))
+    return res.status(404).json({ message: 'API route not found' });
+
   res.status(404).sendFile(__dirname + '/public/404.html');
 });
 

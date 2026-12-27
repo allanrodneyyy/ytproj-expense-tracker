@@ -39,7 +39,7 @@ router.get('/recent_transaction', (req, res) => {
   const FILTER_END_DATE = dayjs().month(date).endOf('month').format('YYYY-MM-DD');
 
   if (transactions.length === 0)
-    res.status(200).json(transactions);
+    return res.status(200).json(transactions);
 
   const filteredTransaction = transactions
     .filter(transaction => {
